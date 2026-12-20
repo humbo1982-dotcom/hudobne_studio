@@ -1,9 +1,4 @@
-<!doctype html>
-<html lang="sk">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Hudobné štúdio 5.D</title>
+<!doctype html><html lang="sk"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Hudobné štúdio 5.D</title>
 <meta name="claude:search" content="Hravá pomôcka z hudobnej výchovy pre 5. ročník základnej školy. Žiaci v nej opakujú druhy piesní, ľudové piesne, noty a pomlčky, pieseň My sme malí muzikanti a hudobné nástroje. Hra vyzerá ako nahrávacie štúdio s kanálmi, hviezdami a záverečnou Zlatou platňou. Podobá sa na kvíz alebo vzdelávaciu hru.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;600;800&display=swap">
@@ -120,6 +115,54 @@ table.nb th,table.nb td{text-align:left;padding:7px 10px;border-bottom:1px solid
 .cert .disc{width:84px;height:84px}
 @media (max-width:420px){.key{min-height:72px;font-size:16px}}
 @media (prefers-reduced-motion:reduce){.shake{animation:none}.chip{transition:none}}
+
+/* herna */
+.herna{margin-top:22px}
+.herna h2{font-family:var(--font-display);font-size:clamp(20px,5vw,26px);margin-bottom:4px}
+.herna>p{color:var(--muted);margin-bottom:12px}
+.htiles{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.htile{font:inherit;color:var(--fg);text-align:left;background:var(--panel);border:2px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:14px;cursor:pointer;display:grid;gap:8px;min-width:0}
+.htile:hover{border-color:var(--c)}
+.htile:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.htile img{width:64px;height:64px;border-radius:12px;background:#0f1217}
+.htile h3{font-size:17px;color:var(--c)}
+.htile span{color:var(--muted);font-size:14px;line-height:1.35}
+.hpics{display:flex;gap:6px}
+.fchips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.gcard{font:inherit;color:var(--fg);background:var(--panel);border:2px solid var(--line);border-bottom:5px solid var(--c);border-radius:14px;padding:8px;cursor:pointer;display:grid;gap:2px;justify-items:center;text-align:center;min-width:0}
+.gcard:hover{border-color:var(--c)}
+.gcard:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.gcard img{width:100%;max-width:140px;aspect-ratio:1;border-radius:10px}
+.gcard small{color:var(--muted);font-size:12px}
+.stage3d{perspective:700px;height:min(78vw,320px);display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 40%,#2a3140,#14161b 75%);border:2px solid var(--line);border-radius:16px;margin-bottom:6px;touch-action:none;cursor:grab;overflow:hidden;user-select:none;-webkit-user-select:none}
+.stage3d.grab{cursor:grabbing}
+.obj3d{position:relative;width:min(58vw,230px);aspect-ratio:1;transform-style:preserve-3d}
+.obj3d img{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;backface-visibility:visible}
+.hint3d{color:var(--muted);font-size:14px;text-align:center;margin-bottom:12px}
+.ptop{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;color:var(--muted);font-weight:700;margin-bottom:10px}
+.ptop b{color:var(--fg)}
+.pgrid{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:3px;width:min(100%,420px);aspect-ratio:1;margin:0 auto;background:var(--line);border:3px solid var(--line);border-radius:12px;overflow:hidden}
+.tile{border:0;padding:0;cursor:pointer;background-color:#0f1217;background-repeat:no-repeat;min-width:0;outline:3px solid transparent;outline-offset:-3px}
+.tile.sel{outline-color:var(--amber);filter:brightness(1.25)}
+.tile.ok{outline-color:var(--good)}
+.tile:focus-visible{outline-color:var(--fg)}
+.pgrid.solved{gap:0;border-color:var(--good)}
+.peek{width:140px;border-radius:10px;margin-bottom:10px;border:2px solid var(--line)}
+.pxg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;width:min(100%,480px);margin:0 auto}
+.pxc{border:0;padding:0;background:none;cursor:pointer;aspect-ratio:3/4;perspective:600px;min-width:0}
+.pxc:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:12px}
+.pin{display:block;position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .45s}
+.pxc.flip .pin{transform:rotateY(180deg)}
+.pback,.pfront{position:absolute;inset:0;border-radius:12px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pback{background:repeating-linear-gradient(45deg,#262b34 0 8px,#2e3440 8px 16px);border:2px solid var(--line)}
+.pback::after{content:"";width:40%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#14161b 0 14%,#ffb224 15% 22%,#14161b 23% 40%,#343b47 41%)}
+.pfront{transform:rotateY(180deg);background:var(--panel);border:3px solid var(--c);padding:4px;text-align:center}
+.pfront img{width:100%;height:100%;object-fit:contain}
+.pfront span{font-weight:800;font-size:clamp(11px,3.4vw,16px);line-height:1.15;word-break:break-word;hyphens:auto}
+.pxc.ok .pfront{background:rgba(67,217,166,.16)}
+@media (prefers-reduced-motion:reduce){.pin{transition:none}}
+.sortimg{width:min(46vw,160px);height:auto;aspect-ratio:1;border-radius:12px}
 </style>
 
 <div class="wrap">
@@ -135,6 +178,221 @@ table.nb th,table.nb td{text-align:left;padding:7px 10px;border-bottom:1px solid
 
 <script>
 "use strict";
+/* ---------- instrument illustrations: shaded SVG, drawn in code ---------- */
+const INS=[
+ {id:'husle',n:'husle',f:'str'},{id:'gitara',n:'gitara',f:'str'},{id:'klavir',n:'klavír',f:'str'},{id:'harfa',n:'harfa',f:'str'},{id:'bendzo',n:'bendžo',f:'str'},{id:'cimbal',n:'cimbal',f:'str'},
+ {id:'xylofon',n:'xylofón',f:'idi'},{id:'zvonkohra',n:'zvonkohra',f:'idi'},{id:'cinely',n:'činely',f:'idi'},{id:'triangel',n:'triangel',f:'idi'},
+ {id:'bicia',n:'bicia sada',f:'mem'},{id:'bongo',n:'bongo',f:'mem'},
+ {id:'elgitara',n:'elektrická gitara',f:'ele'},{id:'synt',n:'syntetizátor',f:'ele'},
+ {id:'trubka',n:'trúbka',f:'aer'},{id:'saxofon',n:'saxofón',f:'aer'},{id:'flauta',n:'flauta',f:'aer'},{id:'fujara',n:'fujara',f:'aer'},{id:'gajdy',n:'gajdy',f:'aer'},{id:'akordeon',n:'akordeón',f:'aer'},{id:'lesnyroh',n:'lesný roh',f:'aer'}
+];
+const ART_DEFS=`<defs>
+<linearGradient id="gWood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f2b06a"/><stop offset=".5" stop-color="#c46c2f"/><stop offset="1" stop-color="#7c3c15"/></linearGradient>
+<linearGradient id="gWoodD" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8d5c3a"/><stop offset="1" stop-color="#37210f"/></linearGradient>
+<linearGradient id="gBrass" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff2a6"/><stop offset=".35" stop-color="#f7c948"/><stop offset=".72" stop-color="#c8921d"/><stop offset="1" stop-color="#8b5e0d"/></linearGradient>
+<linearGradient id="gBrassV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2a6"/><stop offset=".35" stop-color="#f7c948"/><stop offset=".72" stop-color="#c8921d"/><stop offset="1" stop-color="#8b5e0d"/></linearGradient>
+<linearGradient id="gBrassU" gradientUnits="userSpaceOnUse" x1="10" y1="0" x2="190" y2="0"><stop offset="0" stop-color="#ffe98a"/><stop offset=".5" stop-color="#e5ae33"/><stop offset="1" stop-color="#a87414"/></linearGradient>
+<linearGradient id="gSilver" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9d1dc"/><stop offset="1" stop-color="#7f8b9b"/></linearGradient>
+<linearGradient id="gSilverV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#c9d1dc"/><stop offset="1" stop-color="#7f8b9b"/></linearGradient>
+<linearGradient id="gBlack" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#586070"/><stop offset=".5" stop-color="#262a33"/><stop offset="1" stop-color="#0f1115"/></linearGradient>
+<linearGradient id="gBlackV" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#586070"/><stop offset=".5" stop-color="#262a33"/><stop offset="1" stop-color="#0f1115"/></linearGradient>
+<linearGradient id="gRed" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff9a8f"/><stop offset=".5" stop-color="#e0392f"/><stop offset="1" stop-color="#8f1d17"/></linearGradient>
+<linearGradient id="gSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffdf4"/><stop offset="1" stop-color="#e2d4b3"/></linearGradient>
+<linearGradient id="gLeather" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c98f58"/><stop offset="1" stop-color="#6d4220"/></linearGradient>
+<linearGradient id="gBlue" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#dff1ff"/><stop offset=".5" stop-color="#8ec3ee"/><stop offset="1" stop-color="#4f86b8"/></linearGradient>
+<radialGradient id="rGloss" cx=".32" cy=".28" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<radialGradient id="gBg" cx=".5" cy=".4" r=".8"><stop offset="0" stop-color="#3a566f"/><stop offset="1" stop-color="#17222d"/></radialGradient>
+</defs>`;
+const _bars=(n,x0,w,gap,h0,dh,cy,fill,stroke)=>{let s='';for(let i=0;i<n;i++){const h=h0-dh*i,x=x0+i*(w+gap);s+=`<rect x="${x}" y="${cy-h/2}" width="${w}" height="${h}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/><rect x="${x+2}" y="${cy-h/2+3}" width="3" height="${h-6}" rx="1.5" fill="#fff" opacity=".35"/>`}return s};
+const _mallet=(x1,y1,x2,y2,c)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#d9b98c" stroke-width="4" stroke-linecap="round"/><circle cx="${x2}" cy="${y2}" r="8" fill="${c}"/><circle cx="${x2}" cy="${y2}" r="8" fill="url(#rGloss)"/>`;
+const ARTF={
+husle(){
+ const body='M100 66 C84 66 72 76 73 90 C74 100 84 104 84 112 C84 120 66 126 66 148 C66 166 84 174 100 174 C116 174 134 166 134 148 C134 126 116 120 116 112 C116 104 126 100 127 90 C128 76 116 66 100 66 Z';
+ let s=`<rect x="95" y="26" width="10" height="22" rx="3" fill="url(#gWoodD)"/><circle cx="100" cy="21" r="8" fill="url(#gWood)" stroke="#6b3412" stroke-width="1.5"/><path d="M100 15 a4 4 0 1 0 3 5" fill="none" stroke="#5a2d0e" stroke-width="1.6"/><rect x="89" y="32" width="7" height="4" rx="2" fill="#2a1608"/><rect x="104" y="38" width="7" height="4" rx="2" fill="#2a1608"/>`;
+ s+=`<path d="${body}" fill="url(#gWood)" stroke="#6b3412" stroke-width="2.5"/><path d="${body}" fill="url(#rGloss)"/>`;
+ s+=`<rect x="95" y="40" width="10" height="98" rx="2" fill="url(#gBlack)"/>`;
+ s+=`<path d="M86 106 q-5 9-1 19" fill="none" stroke="#2a1608" stroke-width="2.6" stroke-linecap="round"/><path d="M114 106 q5 9 1 19" fill="none" stroke="#2a1608" stroke-width="2.6" stroke-linecap="round"/>`;
+ s+=`<path d="M94 146 L106 146 L103 172 L97 172 Z" fill="url(#gBlack)"/>`;
+ for(let i=0;i<4;i++){const x=96.6+i*2.3;s+=`<line x1="${x}" y1="42" x2="${x}" y2="150" stroke="#f1ecd9" stroke-width=".9"/>`}
+ s+=`<rect x="89" y="130" width="22" height="4" rx="1.5" fill="#f3e0b5"/>`;
+ s+=`<line x1="30" y1="150" x2="172" y2="116" stroke="#8a5a2b" stroke-width="3.4" stroke-linecap="round"/><line x1="38" y1="155" x2="170" y2="122" stroke="#f4f1e6" stroke-width="1.8" opacity=".9"/><rect x="26" y="146" width="14" height="8" rx="2" transform="rotate(-13 33 150)" fill="url(#gBlack)"/>`;
+ return s},
+gitara(){
+ const body='M100 94 C80 94 70 104 71 116 C72 126 84 128 82 136 C80 144 62 148 62 164 C62 180 82 186 100 186 C118 186 138 180 138 164 C138 148 120 144 118 136 C116 128 128 126 129 116 C130 104 120 94 100 94 Z';
+ let s=`<rect x="90" y="8" width="20" height="22" rx="4" fill="url(#gWoodD)"/>`;
+ [[86,12],[86,20],[86,28],[114,12],[114,20],[114,28]].forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="url(#gSilver)"/>`});
+ s+=`<path d="${body}" fill="url(#gWood)" stroke="#6b3412" stroke-width="2.5"/><path d="${body}" fill="url(#rGloss)"/>`;
+ s+=`<rect x="94" y="28" width="12" height="76" rx="1.5" fill="#4a2e1a"/>`;
+ [40,52,64,76,88].forEach(y=>{s+=`<line x1="94" y1="${y}" x2="106" y2="${y}" stroke="#ddd6c2" stroke-width="1.6"/>`});
+ s+=`<circle cx="100" cy="146" r="14" fill="#1b1008" stroke="#5a2f10" stroke-width="3"/><circle cx="100" cy="146" r="17.5" fill="none" stroke="#f3d9ad" stroke-width="1.2" opacity=".8"/>`;
+ s+=`<rect x="84" y="168" width="32" height="6" rx="2" fill="#3b2415"/>`;
+ for(let i=0;i<6;i++){s+=`<line x1="${95+i*2}" y1="30" x2="${88+i*4.8}" y2="171" stroke="#ece8d8" stroke-width=".8"/>`}
+ return s},
+klavir(){
+ let s=`<rect x="28" y="30" width="144" height="102" rx="7" fill="url(#gBlack)"/><rect x="28" y="30" width="144" height="9" rx="4" fill="#4a5060"/>`;
+ s+=`<rect x="46" y="48" width="108" height="40" rx="3" fill="#14171c"/><rect x="68" y="51" width="64" height="34" fill="#f4f1e6"/>`;
+ for(let i=0;i<5;i++){s+=`<line x1="72" y1="${58+i*4}" x2="128" y2="${58+i*4}" stroke="#555" stroke-width=".8"/>`}
+ [[80,66],[90,62],[100,70],[110,58],[120,64]].forEach(p=>{s+=`<ellipse cx="${p[0]}" cy="${p[1]}" rx="2.4" ry="1.8" fill="#222"/><line x1="${p[0]+2.2}" y1="${p[1]}" x2="${p[0]+2.2}" y2="${p[1]-9}" stroke="#222" stroke-width=".9"/>`});
+ s+=`<rect x="24" y="126" width="152" height="12" rx="3" fill="#1b1e24"/><rect x="32" y="130" width="136" height="26" rx="2" fill="#fff" stroke="#9aa" stroke-width=".8"/>`;
+ const kw=136/14;for(let i=1;i<14;i++){s+=`<line x1="${32+i*kw}" y1="130" x2="${32+i*kw}" y2="156" stroke="#b8bcc4" stroke-width=".9"/>`}
+ [0,1,3,4,5,7,8,10,11,12].forEach(i=>{s+=`<rect x="${32+(i+1)*kw-3.2}" y="130" width="6.4" height="16" rx="1" fill="#101216"/>`});
+ s+=`<rect x="34" y="156" width="10" height="22" fill="url(#gBlackV)"/><rect x="156" y="156" width="10" height="22" fill="url(#gBlackV)"/>`;
+ [90,100,110].forEach(x=>{s+=`<rect x="${x-3}" y="174" width="6" height="8" rx="2" fill="url(#gBrass)"/>`});
+ return s},
+harfa(){
+ const nx=t=>(1-t)*(1-t)*58+2*(1-t)*t*104+t*t*156, ny=t=>(1-t)*(1-t)*38+2*(1-t)*t*22+t*t*70;
+ const topY=x=>{let a=0,b=1;for(let k=0;k<30;k++){const m=(a+b)/2;if(nx(m)<x)a=m;else b=m}return ny((a+b)/2)};
+ let s=`<polygon points="62,180 150,64 166,80 84,188" fill="url(#gWood)" stroke="#6b3412" stroke-width="2"/>`;
+ s+=`<rect x="54" y="36" width="10" height="144" rx="3" fill="url(#gBrass)"/>`;
+ for(let i=0;i<9;i++){const x=74+i*8.4,y2=180-1.2727*(x-62)-3;s+=`<line x1="${x}" y1="${topY(x)+4}" x2="${x}" y2="${y2}" stroke="${i%3===0?'#ff6b6b':i%3===1?'#f1ecd9':'#5bb6ff'}" stroke-width="1.5"/>`}
+ s+=`<path d="M58 38 Q104 22 156 70" fill="none" stroke="url(#gBrassU)" stroke-width="10" stroke-linecap="round"/><path d="M58 35 Q104 19 156 67" fill="none" stroke="#fff6c4" stroke-width="1.8" opacity=".6"/>`;
+ s+=`<ellipse cx="74" cy="182" rx="26" ry="5" fill="url(#gBrass)"/>`;
+ return s},
+bendzo(){
+ let s=`<rect x="90" y="8" width="20" height="24" rx="4" fill="url(#gWoodD)"/>`;
+ [[86,12],[86,22],[114,12],[114,22],[86,31]].forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3" fill="url(#gSilver)"/>`});
+ s+=`<rect x="94" y="30" width="12" height="74" rx="1.5" fill="#4a2e1a"/>`;
+ [42,54,66,78,90].forEach(y=>{s+=`<line x1="94" y1="${y}" x2="106" y2="${y}" stroke="#ddd6c2" stroke-width="1.6"/>`});
+ s+=`<circle cx="100" cy="142" r="45" fill="url(#gSilver)" stroke="#6c7686" stroke-width="2"/><circle cx="100" cy="142" r="38" fill="url(#gSkin)" stroke="#9aa5b4" stroke-width="2"/><circle cx="100" cy="142" r="38" fill="url(#rGloss)"/>`;
+ for(let a=0;a<12;a++){const r=a*Math.PI/6;s+=`<circle cx="${100+41.5*Math.cos(r)}" cy="${142+41.5*Math.sin(r)}" r="2" fill="#5d6776"/>`}
+ s+=`<path d="M90 176 L110 176 L100 184 Z" fill="url(#gBlack)"/><rect x="88" y="156" width="24" height="4" rx="1.5" fill="#2b1b10"/>`;
+ for(let i=0;i<5;i++){s+=`<line x1="${95+i*2.5}" y1="32" x2="${90+i*5}" y2="178" stroke="#ece8d8" stroke-width=".9"/>`}
+ return s},
+cimbal(){
+ let s=`<rect x="48" y="150" width="7" height="26" rx="2" fill="url(#gWoodD)"/><rect x="145" y="150" width="7" height="26" rx="2" fill="url(#gWoodD)"/>`;
+ s+=`<polygon points="34,152 166,152 140,76 60,76" fill="url(#gWoodD)" stroke="#2a1608" stroke-width="2"/><polygon points="43,144 157,144 135,84 65,84" fill="url(#gWood)"/><polygon points="43,144 157,144 135,84 65,84" fill="url(#rGloss)" opacity=".6"/>`;
+ for(let i=0;i<10;i++){const y=88+i*5.6,xl=65-(y-84)*(22/60),xr=135+(y-84)*(22/60);s+=`<line x1="${xl}" y1="${y}" x2="${xr}" y2="${y}" stroke="#f1ecd9" stroke-width="1"/>`}
+ s+=`<line x1="78" y1="86" x2="64" y2="141" stroke="#3b2415" stroke-width="2.4"/><line x1="122" y1="86" x2="136" y2="141" stroke="#3b2415" stroke-width="2.4"/>`;
+ s+=`<line x1="30" y1="52" x2="92" y2="110" stroke="#d9b98c" stroke-width="3.4" stroke-linecap="round"/><circle cx="94" cy="112" r="4.5" fill="#6b3412"/><line x1="170" y1="52" x2="112" y2="104" stroke="#d9b98c" stroke-width="3.4" stroke-linecap="round"/><circle cx="110" cy="106" r="4.5" fill="#6b3412"/>`;
+ return s},
+xylofon(){
+ let s=`<rect x="28" y="96" width="146" height="7" rx="3" fill="url(#gWoodD)"/><rect x="28" y="138" width="146" height="7" rx="3" fill="url(#gWoodD)"/>`;
+ s+=_bars(8,34,14,3.6,92,6.5,120,'url(#gWood)','#6b3412');
+ s+=_mallet(160,26,118,72,'#d34a3c')+_mallet(58,22,84,68,'#3b82c4');
+ return s},
+zvonkohra(){
+ let s=`<rect x="26" y="98" width="148" height="7" rx="3" fill="url(#gBlack)"/><rect x="26" y="136" width="148" height="7" rx="3" fill="url(#gBlack)"/>`;
+ s+=_bars(8,34,14,3.6,72,5,121,'url(#gSilver)','#5d6a7c');
+ for(let i=0;i<8;i++){const x=34+i*17.6+7;s+=`<circle cx="${x}" cy="${121-(72-5*i)/2+7}" r="1.6" fill="#4a5568"/><circle cx="${x}" cy="${121+(72-5*i)/2-7}" r="1.6" fill="#4a5568"/>`}
+ s+=_mallet(158,34,120,82,'#f59e0b')+_mallet(52,30,86,78,'#8b5cf6');
+ return s},
+cinely(){
+ let s=`<line x1="100" y1="96" x2="100" y2="176" stroke="#b4bfcd" stroke-width="5"/><line x1="98.5" y1="96" x2="98.5" y2="176" stroke="#fff" stroke-width="1.4" opacity=".7"/><line x1="100" y1="158" x2="62" y2="184" stroke="#8793a3" stroke-width="3.4" stroke-linecap="round"/><line x1="100" y1="158" x2="138" y2="184" stroke="#8793a3" stroke-width="3.4" stroke-linecap="round"/><line x1="100" y1="158" x2="100" y2="186" stroke="#8793a3" stroke-width="3.4" stroke-linecap="round"/>`;
+ s+=`<ellipse cx="100" cy="100" rx="68" ry="13" fill="url(#gBrass)" stroke="#8b5e0d" stroke-width="2"/><ellipse cx="100" cy="99" rx="46" ry="8" fill="none" stroke="#b8860b" stroke-width="1.2" opacity=".6"/><ellipse cx="100" cy="98" rx="24" ry="4.5" fill="none" stroke="#b8860b" stroke-width="1.2" opacity=".6"/>`;
+ s+=`<g transform="rotate(-4 100 80)"><ellipse cx="100" cy="82" rx="68" ry="13" fill="url(#gBrass)" stroke="#8b5e0d" stroke-width="2"/><ellipse cx="100" cy="81" rx="46" ry="8" fill="none" stroke="#b8860b" stroke-width="1.2" opacity=".6"/><ellipse cx="100" cy="78" rx="14" ry="5" fill="url(#gBrass)" stroke="#8b5e0d" stroke-width="1.5"/><ellipse cx="97" cy="76" rx="7" ry="2.4" fill="#fff" opacity=".5"/></g>`;
+ return s},
+triangel(){
+ let s=`<line x1="100" y1="22" x2="100" y2="48" stroke="#e8e2d0" stroke-width="2"/><circle cx="100" cy="21" r="4" fill="#e8e2d0"/>`;
+ s+=`<path d="M100 50 L158 150 L42 150 L78 88" fill="none" stroke="#5d6a7c" stroke-width="10" stroke-linejoin="round" stroke-linecap="round"/><path d="M100 50 L158 150 L42 150 L78 88" fill="none" stroke="url(#gSilverV)" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M99 55 L152 146" fill="none" stroke="#fff" stroke-width="1.6" opacity=".7"/>`;
+ s+=`<line x1="168" y1="50" x2="118" y2="116" stroke="#9aa5b4" stroke-width="4" stroke-linecap="round"/><line x1="168" y1="50" x2="118" y2="116" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/>`;
+ return s},
+bicia(){
+ let s=`<line x1="162" y1="86" x2="162" y2="180" stroke="#b4bfcd" stroke-width="4"/><line x1="161" y1="86" x2="161" y2="180" stroke="#fff" stroke-width="1.2" opacity=".7"/><line x1="162" y1="166" x2="140" y2="184" stroke="#8793a3" stroke-width="3" stroke-linecap="round"/><line x1="162" y1="166" x2="184" y2="184" stroke="#8793a3" stroke-width="3" stroke-linecap="round"/>`;
+ s+=`<ellipse cx="162" cy="76" rx="32" ry="8" fill="url(#gBrass)" stroke="#8b5e0d" stroke-width="2"/><ellipse cx="162" cy="73" rx="8" ry="3" fill="url(#gBrass)" stroke="#8b5e0d" stroke-width="1.2"/>`;
+ const tom=(cx,cy)=>`<path d="M${cx-24} ${cy} L${cx-24} ${cy+24} A24 8 0 0 0 ${cx+24} ${cy+24} L${cx+24} ${cy} Z" fill="url(#gRed)"/><ellipse cx="${cx}" cy="${cy}" rx="24" ry="8" fill="url(#gSkin)" stroke="url(#gSilver)" stroke-width="3"/>`;
+ s+=tom(62,54)+tom(110,48);
+ s+=`<circle cx="92" cy="136" r="48" fill="url(#gSilver)"/><circle cx="92" cy="136" r="44" fill="url(#gRed)"/><circle cx="92" cy="136" r="38" fill="url(#gSkin)"/><circle cx="92" cy="136" r="38" fill="url(#rGloss)"/><circle cx="92" cy="136" r="7" fill="#d33"/>`;
+ for(let a=0;a<8;a++){const r=a*Math.PI/4+.4;s+=`<rect x="${92+46*Math.cos(r)-3}" y="${136+46*Math.sin(r)-3}" width="6" height="6" rx="1.5" fill="url(#gSilver)"/>`}
+ s+=`<line x1="40" y1="180" x2="58" y2="170" stroke="#8793a3" stroke-width="3" stroke-linecap="round"/><line x1="144" y1="180" x2="126" y2="170" stroke="#8793a3" stroke-width="3" stroke-linecap="round"/>`;
+ return s},
+bongo(){
+ let s=`<rect x="82" y="116" width="16" height="7" rx="2" fill="url(#gSilver)"/>`;
+ const drum=(cx,top,w,h,shell)=>{const rx=w/2;return `<path d="M${cx-rx} ${top} L${cx-rx+6} ${top+h} Q${cx} ${top+h+10} ${cx+rx-6} ${top+h} L${cx+rx} ${top} Z" fill="${shell}" stroke="#6b3412" stroke-width="2"/><path d="M${cx-rx+8} ${top+10} L${cx-rx+11} ${top+h-4}" stroke="#fff" stroke-width="3" opacity=".3" stroke-linecap="round"/><ellipse cx="${cx}" cy="${top}" rx="${rx+2}" ry="8" fill="url(#gSkin)" stroke="url(#gSilver)" stroke-width="3.5"/><ellipse cx="${cx-4}" cy="${top-2}" rx="${rx-10}" ry="3" fill="#fff" opacity=".55"/>`+[0,1,2,3,4,5].map(k=>`<circle cx="${cx-rx+4+k*(w-8)/5}" cy="${top+8}" r="2" fill="#7f8b9b"/>`).join('')};
+ s+=drum(64,82,50,62,'url(#gWood)')+drum(118,92,44,54,'url(#gWood)');
+ return s},
+elgitara(){
+ let s='<g transform="translate(30 34) scale(.78) rotate(-28 100 120)">';
+ const shapes=[['ellipse',100,152,40,32],['ellipse',100,114,28,22],['ellipse',74,102,9,18],['ellipse',126,102,9,18]];
+ s+=shapes.map(p=>`<ellipse cx="${p[1]}" cy="${p[2]}" rx="${p[3]}" ry="${p[4]}" fill="#7e1710" stroke="#7e1710" stroke-width="5"/>`).join('');
+ s+=shapes.map(p=>`<ellipse cx="${p[1]}" cy="${p[2]}" rx="${p[3]}" ry="${p[4]}" fill="#dd3a2f"/>`).join('');
+ s+=`<ellipse cx="92" cy="140" rx="34" ry="24" fill="url(#rGloss)"/>`;
+ s+=`<rect x="94" y="-6" width="12" height="112" rx="2" fill="#5a3a22"/>`;
+ [10,24,38,52,66,80,94].forEach(y=>{s+=`<line x1="94" y1="${y}" x2="106" y2="${y}" stroke="#e8e2d0" stroke-width="1.5"/>`});
+ s+=`<rect x="89" y="-30" width="22" height="30" rx="5" fill="#c58a50"/>`;
+ [[85,-24],[85,-16],[85,-8],[115,-24],[115,-16],[115,-8]].forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="2.8" fill="url(#gSilver)"/>`});
+ [128,142,156].forEach(y=>{s+=`<rect x="82" y="${y}" width="36" height="7" rx="2" fill="url(#gBlackV)" stroke="#999" stroke-width=".6"/>`});
+ s+=`<rect x="84" y="166" width="32" height="6" rx="2" fill="url(#gSilverV)"/><circle cx="124" cy="148" r="5" fill="url(#gSilver)"/><circle cx="130" cy="162" r="5" fill="url(#gSilver)"/>`;
+ for(let i=0;i<6;i++){s+=`<line x1="${95+i*2}" y1="-4" x2="${88+i*4.8}" y2="168" stroke="#e8e8e8" stroke-width=".7"/>`}
+ return s+'</g>'},
+synt(){
+ let s=`<line x1="48" y1="168" x2="152" y2="196" stroke="#6b7586" stroke-width="4" stroke-linecap="round"/><line x1="152" y1="168" x2="48" y2="196" stroke="#6b7586" stroke-width="4" stroke-linecap="round"/>`;
+ s+=`<rect x="16" y="70" width="168" height="48" rx="7" fill="url(#gBlackV)"/><rect x="16" y="70" width="168" height="5" rx="3" fill="#6a7384"/>`;
+ s+=`<rect x="26" y="84" width="38" height="20" rx="3" fill="#0b2d2a"/><rect x="29" y="87" width="32" height="14" rx="2" fill="#38d9b0" opacity=".85"/><path d="M31 97 l5-6 5 4 6-5 6 6 4-3" fill="none" stroke="#0b2d2a" stroke-width="1.4"/>`;
+ for(let i=0;i<5;i++){s+=`<circle cx="${78+i*16}" cy="92" r="5" fill="url(#gSilver)"/><line x1="${78+i*16}" y1="92" x2="${78+i*16+2}" y2="88" stroke="#222" stroke-width="1.4"/>`}
+ for(let i=0;i<4;i++){s+=`<rect x="${78+i*16-4}" y="104" width="8" height="5" rx="1.5" fill="${['#ff6b6b','#ffb224','#43d9a6','#5bb6ff'][i]}"/>`}
+ for(let i=0;i<3;i++){s+=`<rect x="${158+i*0}" y="${80+i*10}" width="18" height="3" rx="1.5" fill="#555d6c"/><rect x="${160+i*5}" y="${77+i*10}" width="5" height="9" rx="1.5" fill="url(#gSilver)"/>`}
+ s+=`<rect x="16" y="118" width="168" height="52" rx="4" fill="#fff" stroke="#8a93a2" stroke-width="1"/>`;
+ const kw=168/16;for(let i=1;i<16;i++){s+=`<line x1="${16+i*kw}" y1="118" x2="${16+i*kw}" y2="170" stroke="#bcc2cc" stroke-width="1"/>`}
+ [0,1,3,4,5,7,8,10,11,12,14].forEach(i=>{s+=`<rect x="${16+(i+1)*kw-3.6}" y="118" width="7.2" height="30" rx="1.5" fill="url(#gBlackV)"/>`});
+ return s},
+trubka(){
+ let s='';
+ s+=`<path d="M48 84 L134 84" stroke="url(#gBrassU)" stroke-width="9" stroke-linecap="round"/><path d="M48 112 L134 112" stroke="url(#gBrassU)" stroke-width="9" stroke-linecap="round"/><path d="M48 84 A14 14 0 0 0 48 112" fill="none" stroke="url(#gBrassU)" stroke-width="9"/>`;
+ s+=`<path d="M28 84 L134 84" stroke="url(#gBrassU)" stroke-width="7" stroke-linecap="round"/>`;
+ s+=`<path d="M130 80 L174 52 Q186 98 174 144 L130 116 Z" fill="url(#gBrassV)" stroke="#8b5e0d" stroke-width="2"/><ellipse cx="176" cy="98" rx="8" ry="46" fill="#5a3d08" stroke="url(#gBrassV)" stroke-width="4"/><ellipse cx="174" cy="98" rx="3.5" ry="30" fill="#2a1c03" opacity=".8"/>`;
+ s+=`<path d="M12 80 L30 82 L30 88 L12 90 Z" fill="url(#gSilverV)" stroke="#6c7686" stroke-width="1"/>`;
+ [82,98,114].forEach(x=>{s+=`<rect x="${x-6}" y="70" width="12" height="52" rx="3" fill="url(#gBrass)" stroke="#8b5e0d" stroke-width="1.4"/><rect x="${x-2.2}" y="50" width="4.4" height="24" fill="url(#gSilver)"/><circle cx="${x}" cy="48" r="6.5" fill="#f5f1e6" stroke="#8b5e0d" stroke-width="1.4"/><circle cx="${x-1.6}" cy="46" r="2" fill="#fff"/>`});
+ s+=`<path d="M52 112 Q52 138 82 138 L130 138" fill="none" stroke="url(#gBrassU)" stroke-width="7" stroke-linecap="round"/>`;
+ return s},
+saxofon(){
+ let s=`<path d="M66 22 L90 34" stroke="#14171c" stroke-width="9" stroke-linecap="round"/><rect x="64" y="14" width="22" height="7" rx="2" transform="rotate(26 75 18)" fill="#2a2f3a"/>`;
+ s+=`<path d="M92 38 L98 48" stroke="url(#gBrassU)" stroke-width="10" stroke-linecap="round"/>`;
+ s+=`<path d="M100 48 L100 142 Q100 178 130 170 Q156 162 154 126" fill="none" stroke="#8b5e0d" stroke-width="25" stroke-linecap="round"/><path d="M100 48 L100 142 Q100 178 130 170 Q156 162 154 126" fill="none" stroke="url(#gBrassU)" stroke-width="21" stroke-linecap="round"/><path d="M93 52 L93 142 Q93 172 120 164" fill="none" stroke="#fff6c4" stroke-width="2.4" opacity=".6" stroke-linecap="round"/>`;
+ s+=`<ellipse cx="154" cy="122" rx="20" ry="8" transform="rotate(-6 154 122)" fill="#4a3205" stroke="url(#gBrassV)" stroke-width="5"/>`;
+ [62,76,90,104,118].forEach((y,i)=>{s+=`<circle cx="100" cy="${y}" r="5.6" fill="url(#gSilver)" stroke="#6c7686" stroke-width="1"/>`;if(i%2===0)s+=`<line x1="108" y1="${y}" x2="118" y2="${y-3}" stroke="#c9d1dc" stroke-width="2.4" stroke-linecap="round"/><circle cx="120" cy="${y-3}" r="3.4" fill="url(#gSilver)"/>`});
+ s+=`<circle cx="124" cy="150" r="4" fill="url(#gSilver)"/><circle cx="138" cy="152" r="4" fill="url(#gSilver)"/>`;
+ return s},
+flauta(){
+ let s='<g transform="rotate(-24 100 100)">';
+ s+=`<rect x="6" y="92" width="188" height="16" rx="8" fill="#6c7686"/><rect x="7" y="93" width="186" height="14" rx="7" fill="url(#gSilverV)"/><rect x="12" y="95" width="176" height="2.6" rx="1.3" fill="#fff" opacity=".8"/>`;
+ s+=`<rect x="6" y="90" width="9" height="20" rx="3" fill="url(#gSilverV)" stroke="#6c7686" stroke-width="1"/><ellipse cx="38" cy="92" rx="9" ry="3.6" fill="url(#gSilverV)" stroke="#6c7686" stroke-width="1"/><ellipse cx="38" cy="92" rx="4.4" ry="1.7" fill="#222"/>`;
+ for(let i=0;i<9;i++){const x=66+i*13;s+=`<circle cx="${x}" cy="100" r="5.4" fill="url(#gSilver)" stroke="#6c7686" stroke-width="1.2"/><circle cx="${x-1}" cy="98.5" r="1.6" fill="#fff"/>`}
+ for(let i=0;i<4;i++){s+=`<rect x="${56+i*3}" y="108" width="5" height="5" rx="1.5" fill="#c9d1dc" stroke="#6c7686" stroke-width=".8"/>`}
+ return s+'</g>'},
+fujara(){
+ let s='<g transform="rotate(16 100 100)">';
+ s+=`<rect x="90" y="-2" width="20" height="204" rx="10" fill="#4a2410"/><rect x="91" y="-1" width="18" height="202" rx="9" fill="url(#gWood)"/>`;
+ [22,48,74,100,126,152,176].forEach((y,i)=>{s+=`<rect x="91" y="${y}" width="18" height="6" fill="${i%2?'#7a1f12':'#2a1608'}" opacity=".85"/>`});
+ for(let i=0;i<9;i++){const y=30+i*14;s+=`<polygon points="100,${y} 104,${y+5} 100,${y+10} 96,${y+5}" fill="#4a2410" opacity=".75"/>`}
+ [112,124,136,148].forEach(y=>{s+=`<circle cx="100" cy="${y}" r="3.2" fill="#1b0f06"/>`});
+ s+=`<rect x="93" y="6" width="14" height="10" rx="3" fill="#2a1608"/><rect x="94" y="9" width="12" height="3.5" rx="1.5" fill="#d9a46a"/><rect x="92" y="5" width="3" height="190" rx="1.5" fill="#fff" opacity=".28"/>`;
+ return s+'</g>'},
+gajdy(){
+ let s=`<line x1="76" y1="78" x2="40" y2="16" stroke="#6b3412" stroke-width="10" stroke-linecap="round"/><line x1="76" y1="78" x2="40" y2="16" stroke="#c9904f" stroke-width="6" stroke-linecap="round"/><circle cx="38" cy="14" r="8" fill="url(#gBrass)" stroke="#8b5e0d" stroke-width="1.5"/>`;
+ s+=`<line x1="134" y1="84" x2="176" y2="42" stroke="#6b3412" stroke-width="9" stroke-linecap="round"/><line x1="134" y1="84" x2="176" y2="42" stroke="#d9a46a" stroke-width="5" stroke-linecap="round"/><circle cx="178" cy="40" r="5" fill="#f3e0b5" stroke="#8b5e0d" stroke-width="1.4"/>`;
+ s+=`<line x1="84" y1="140" x2="56" y2="186" stroke="#6b3412" stroke-width="11" stroke-linecap="round"/><line x1="84" y1="140" x2="56" y2="186" stroke="#c9904f" stroke-width="7" stroke-linecap="round"/><ellipse cx="54" cy="188" rx="9" ry="4.5" transform="rotate(-30 54 188)" fill="url(#gBrass)" stroke="#8b5e0d" stroke-width="1.4"/>`;
+ [0.35,0.5,0.65,0.8].forEach(t=>{s+=`<circle cx="${84-28*t}" cy="${140+46*t}" r="2.6" fill="#2a1608"/>`});
+ const bag='M52 98 C50 68 90 56 114 68 C144 82 152 120 126 140 C100 160 56 142 52 98 Z';
+ s+=`<path d="${bag}" fill="url(#gLeather)" stroke="#4a2810" stroke-width="2.5"/><path d="${bag}" fill="url(#rGloss)"/>`;
+ s+=`<path d="M62 84 C80 70 108 72 126 90" fill="none" stroke="#f3e0b5" stroke-width="2" stroke-dasharray="5 4" opacity=".8"/><path d="M60 118 C80 140 112 142 130 128" fill="none" stroke="#f3e0b5" stroke-width="2" stroke-dasharray="5 4" opacity=".8"/>`;
+ [[76,78],[132,86],[86,142]].forEach(p=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="7" fill="#7a1f12" stroke="#3a0f08" stroke-width="1.5"/><circle cx="${p[0]-2}" cy="${p[1]-2}" r="2" fill="#fff" opacity=".6"/>`});
+ return s},
+akordeon(){
+ let s='';
+ for(let i=0;i<10;i++){const x=64+i*7.4;s+=`<rect x="${x}" y="${58-(i%2)*0}" width="7.6" height="98" fill="${i%2?'#a52f2f':'#5a1414'}"/><rect x="${x}" y="58" width="3" height="98" fill="#fff" opacity="${i%2?.18:.05}"/>`}
+ s+=`<rect x="22" y="52" width="44" height="110" rx="7" fill="url(#gBlack)" stroke="#0a0b0e" stroke-width="2"/>`;
+ for(let r=0;r<5;r++)for(let c=0;c<3;c++){s+=`<circle cx="${34+c*12}" cy="${70+r*18}" r="4.6" fill="#f1ecd9" stroke="#7f8b9b" stroke-width="1"/>`}
+ s+=`<rect x="134" y="46" width="46" height="122" rx="7" fill="url(#gBlack)" stroke="#0a0b0e" stroke-width="2"/>`;
+ s+=`<rect x="152" y="58" width="20" height="82" rx="2" fill="#fff"/>`;
+ for(let i=1;i<8;i++){s+=`<line x1="152" y1="${58+i*10.25}" x2="172" y2="${58+i*10.25}" stroke="#b8bcc4" stroke-width="1"/>`}
+ [0,1,3,4,5].forEach(i=>{s+=`<rect x="152" y="${58+(i+1)*10.25-3.4}" width="12" height="6.8" rx="1.4" fill="#101216"/>`});
+ for(let r=0;r<4;r++){s+=`<circle cx="143" cy="${64+r*8}" r="2" fill="#7f8b9b"/>`}
+ s+=`<rect x="140" y="148" width="34" height="6" rx="3" fill="url(#gSilver)"/><rect x="26" y="150" width="34" height="6" rx="3" fill="url(#gSilver)"/>`;
+ return s},
+lesnyroh(){
+ let s=`<line x1="102" y1="16" x2="86" y2="54" stroke="url(#gBrassU)" stroke-width="7" stroke-linecap="round"/><path d="M96 10 L110 12 L108 20 L97 18 Z" fill="url(#gSilverV)" stroke="#6c7686" stroke-width="1"/>`;
+ [[52,"#8b5e0d",9],[38,"#8b5e0d",9],[24,"#8b5e0d",9]].forEach(r=>{s+=`<circle cx="80" cy="106" r="${r[0]}" fill="none" stroke="#8b5e0d" stroke-width="10"/>`});
+ [[52],[38],[24]].forEach(r=>{s+=`<circle cx="80" cy="106" r="${r[0]}" fill="none" stroke="url(#gBrassU)" stroke-width="7"/>`});
+ s+=`<circle cx="80" cy="106" r="52" fill="none" stroke="#fff6c4" stroke-width="1.6" opacity=".5" stroke-dasharray="40 200" transform="rotate(200 80 106)"/>`;
+ [70,82,94].forEach(x=>{s+=`<rect x="${x-4}" y="92" width="8" height="28" rx="3" fill="url(#gBrass)" stroke="#8b5e0d" stroke-width="1.2"/><circle cx="${x}" cy="89" r="4.2" fill="#f5f1e6" stroke="#8b5e0d" stroke-width="1.2"/>`});
+ s+=`<circle cx="138" cy="132" r="44" fill="#8b5e0d"/><circle cx="138" cy="132" r="41" fill="url(#gBrass)"/><circle cx="138" cy="132" r="30" fill="#4a3205"/><circle cx="141" cy="135" r="20" fill="#2a1c03" opacity=".85"/><circle cx="138" cy="132" r="41" fill="url(#rGloss)"/>`;
+ s+=`<path d="M104 98 Q116 92 124 98" fill="none" stroke="url(#gBrassU)" stroke-width="8" stroke-linecap="round"/>`;
+ return s}
+};
+const _uriC={};
+function artSvg(id,o){o=o||{};return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200">${ART_DEFS}${o.bg?'<rect width="200" height="200" fill="url(#gBg)"/>':''}<ellipse cx="100" cy="188" rx="62" ry="6.5" fill="#000" opacity="${o.bg?.4:.3}"/>${ARTF[id]()}</svg>`}
+function artUri(id,bg){const k=id+(bg?'B':'');return _uriC[k]||(_uriC[k]='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(artSvg(id,{bg:bg})).replace(/'/g,'%27'))}
+
 /* ---------- helpers & save ---------- */
 const app=document.getElementById('app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -214,7 +472,7 @@ const FAM=[
  {id:'ele',n:'Elektrické',s:'elektrofóny',items:['elektrická gitara','elektrický klavír','syntetizátor']},
  {id:'aer',n:'Dychové',s:'aerofóny',items:['akordeón','gajdy','organ','trúbka','pozauna','hoboj','klarinet','lesný roh','tuba','fagot','pikola','flauta','saxofón','fujara']}
 ];
-const famCards=()=>{const all=[];FAM.forEach(f=>f.items.forEach(t=>all.push({t,b:f.id})));const first=FAM.map(f=>pick(all.filter(c=>c.b===f.id),1)[0]);const rest=pick(all.filter(c=>!first.includes(c)),5);return shuffle(first.concat(rest))};
+const famCards=()=>{const all=INS.map(i=>({t:i.n,b:i.f,art:i.id}));const first=FAM.map(f=>pick(all.filter(c=>c.b===f.id),1)[0]);const rest=pick(all.filter(c=>!first.includes(c)),5);return shuffle(first.concat(rest))};
 const FAMB=FAM.map(f=>({id:f.id,n:f.n,s:f.s}));
 
 const SONGB=[{id:'lud',n:'Ľudová'},{id:'um',n:'Umelá'},{id:'pop',n:'Populárna'},{id:'zl',n:'Zľudovená'}];
@@ -368,7 +626,8 @@ function home(){
   const strips=MS.map(m=>`<button class="strip" style="--c:${m.color}" data-a="open" data-id="${m.id}"><h3>${esc(m.name)}</h3><span class="sub">${esc(m.sub)}</span>${leds(stars(m.id),m.color)}</button>`).join('');
   const open=bossOpen();
   const boss=`<button class="strip boss ${open?'':'locked'}" data-a="${open?'boss':'lockedboss'}" ${open?'':'aria-disabled="true"'}><span class="disc"></span><span><h3>Zlatá platňa</h3><span class="sub">${save.boss?'Splnené '+esc(save.boss.date)+'. Môžeš to skúsiť znova.':open?'Záverečné nahrávanie: 15 otázok, 3 životy.':'Odomkne sa, keď získaš aspoň jednu hviezdu v každom kanáli.'}</span></span></button>`;
-  app.innerHTML=`<div class="hello">${hello}</div><div class="strips">${strips}</div>${boss}<p class="foot">Hviezdy aj meno sa ukladajú v tomto prehliadači. Zvuky sú vytvorené priamo v hre. Ak nič nepočuješ, zvýš hlasitosť alebo vypni tichý režim telefónu.</p>`;
+  const herna=`<section class="herna"><h2>Herňa</h2><p>Zábava navyše. Hrať môžeš kedykoľvek, aj bez hviezd.</p><div class="htiles"><button class="htile" style="--c:#5bb6ff" data-a="gal"><span class="hpics"><img src="${artUri('husle')}" alt=""><img src="${artUri('trubka')}" alt=""></span><h3>Nástrojáreň 3D</h3><span>21 nástrojov, ktoré môžeš točiť prstom.</span></button><button class="htile" style="--c:#43d9a6" data-a="puz"><span class="hpics"><img src="${artUri('gitara')}" alt=""></span><h3>Poskladaj nástroj</h3><span>Puzzle z obrázkov nástrojov.</span></button><button class="htile" style="--c:#ff6b6b" data-a="pex"><span class="hpics"><img src="${artUri('bongo')}" alt=""></span><h3>Pexeso nástrojov</h3><span>Nájdi k obrázku jeho názov.</span></button></div></section>`;
+  app.innerHTML=`<div class="hello">${hello}</div><div class="strips">${strips}</div>${boss}${herna}<p class="foot">Hviezdy aj meno sa ukladajú v tomto prehliadači. Zvuky sú vytvorené priamo v hre. Ak nič nepočuješ, zvýš hlasitosť alebo vypni tichý režim telefónu.</p>`;
 }
 function hub(id){
   stopPlay();const m=MS.find(x=>x.id===id);renderXp();
@@ -429,7 +688,7 @@ function skipStage(){S.si++;if(S.si>=S.m.stages.length)return finish();enterStag
 /* sort cards */
 function rSort(){
   const st=S.stage,c=S.items[S.qi],bs=st.buckets;
-  app.innerHTML=head()+meta()+`<div class="q"><p class="big">${esc(c.t)}</p></div><div class="opts ${bs.length>3?'cols':''}" id="o">${bs.map(b=>`<button class="btn opt" data-a="bucket" data-id="${b.id}">${esc(b.n)}${b.s?`<small>${esc(b.s)}</small>`:''}</button>`).join('')}</div><div id="fb"></div>`;
+  app.innerHTML=head()+meta()+`<div class="q"><div class="center">${c.art?`<img class="sortimg" src="${artUri(c.art)}" alt="" width="150" height="150">`:''}</div><p class="big" style="text-align:center">${esc(c.t)}</p></div><div class="opts ${bs.length>3?'cols':''}" id="o">${bs.map(b=>`<button class="btn opt" data-a="bucket" data-id="${b.id}">${esc(b.n)}${b.s?`<small>${esc(b.s)}</small>`:''}</button>`).join('')}</div><div id="fb"></div>`;
 }
 /* quiz */
 function rQuiz(){
@@ -540,7 +799,123 @@ const ACT={
 };
 document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=ACT[b.dataset.a];if(f){A();f(b)}});
 document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form="name"]');if(!f)return;e.preventDefault();const v=(document.getElementById('nm').value||'').trim();if(v){save.name=v.slice(0,20);persist();home()}});
+/* ---------- Herňa: Nástrojáreň 3D, puzzle, pexeso ---------- */
+const FCOL={str:'#ffb224',idi:'#43d9a6',mem:'#ff6b6b',ele:'#5bb6ff',aer:'#a78bfa'};
+const FINFO={str:'Zvuk vzniká chvením napnutých strún.',idi:'Zvučí samotné telo nástroja, keď doň udrieš.',mem:'Zvuk vzniká chvením napnutej blany.',ele:'Zvuk sa vytvára alebo zosilňuje elektronikou.',aer:'Zvuk vzniká chvením vzduchu v nástroji.'};
+const famOf=f=>FAM.find(x=>x.id===f);
+const insById=id=>INS.find(i=>i.id===id);
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const funHead=(title,color)=>`<div class="stagehead" style="--c:${color}"><div class="line"><button class="btn small" data-a="home">← Štúdio</button><div class="stitle">${title}</div></div></div>`;
+const funSave=()=>{save.fun=save.fun||{puz:0,pex:0};return save.fun};
+const INSND={
+  triangel:()=>SND.triangel(nowT()),
+  cinely:()=>SND.cinely(nowT()),
+  zvonkohra:()=>SND.zvonkohra(nowT()),
+  xylofon:()=>{const t=nowT();[784,988,1175].forEach((f,i)=>{tone(f,t+i*.2,.25,.22,'sine');tone(f*2.8,t+i*.2,.05,.05,'sine')})},
+  bicia:()=>{const t=nowT();SND.bubon(t);SND.cinely(t+.28);SND.bubon(t+.3);SND.bubon(t+.62)},
+  bongo:()=>{const t=nowT();[[0,390],[.18,280],[.3,390],[.48,280],[.6,390]].forEach(p=>{tone(p[1],t+p[0],.14,.4,'sine');noise(t+p[0],.03,3000,.1)})},
+  klavir:()=>{const t=nowT();['do','mi','so','do2'].forEach((n,i)=>pn(n,t+i*.25,.9))}
+};
+/* gallery */
+let GF='all';
+function gallery(){
+  stopPlay();
+  const fl=[{id:'all',n:'Všetky'}].concat(FAM.map(f=>({id:f.id,n:f.n})));
+  const list=INS.filter(i=>GF==='all'||i.f===GF);
+  app.innerHTML=funHead('Nástrojáreň 3D','#5bb6ff')+`<p style="color:var(--muted);margin-bottom:12px">Klepni na nástroj. Potom ho môžeš točiť prstom alebo myšou a pozrieť sa naň z každej strany.</p><div class="fchips">${fl.map(f=>`<button class="btn small ${GF===f.id?'primary':''}" data-a="galf" data-id="${f.id}">${esc(f.n)}</button>`).join('')}</div><div class="gal">${list.map(i=>`<button class="gcard" style="--c:${FCOL[i.f]}" data-a="gal3d" data-id="${i.id}"><img src="${artUri(i.id)}" alt="" draggable="false"><b>${esc(i.n)}</b><small>${esc(famOf(i.f).n)}</small></button>`).join('')}</div>`;
+}
+function galDetail(id){
+  stopPlay();
+  const i=insById(id),f=famOf(i.f),list=INS.filter(x=>GF==='all'||x.f===GF),idx=Math.max(0,list.findIndex(x=>x.id===id));
+  const layers=Array.from({length:8},(_,k)=>`<img src="${artUri(id)}" alt="${k?'':esc(i.n)}" draggable="false" style="transform:translateZ(${(8-k*2.4).toFixed(1)}px);filter:brightness(${k===0?1:Math.max(.3,1-k*.11)})">`).join('');
+  app.innerHTML=funHead('Nástrojáreň 3D',FCOL[i.f])+`<div class="stage3d" id="st3d" aria-label="Otáčaj nástrojom ${esc(i.n)}"><div class="obj3d" id="o3d">${layers}</div></div><p class="hint3d">Potiahni prstom alebo myšou a otoč nástroj.</p><div class="q" style="--c:${FCOL[i.f]}"><h3>${esc(i.n)}</h3><p style="margin-top:6px"><b style="color:${FCOL[i.f]}">${esc(f.n)} (${esc(f.s)})</b></p><p style="margin-top:4px;color:var(--muted)">${esc(FINFO[i.f])}</p></div><div class="row"><button class="btn" data-a="galnav" data-d="-1" data-i="${idx}">← Predchádzajúci</button><button class="btn" data-a="galnav" data-d="1" data-i="${idx}">Ďalší →</button>${INSND[id]?`<button class="btn primary" data-a="galsnd" data-id="${id}">Zahrať zvuk</button>`:''}</div><p class="foot">${INSND[id]?'Zvuk je zjednodušený a vytvorený v hre. ':''}Skutočný zvuk tohto nástroja si vypočuješ cez QR kód v učebnici na strane 64 alebo 65.</p>`;
+  init3d();window.scrollTo({top:0,behavior:'auto'});
+}
+function init3d(){
+  const st=document.getElementById('st3d'),o=document.getElementById('o3d');if(!st||!o)return;
+  let rx=-6,ry=24,drag=false,lx=0,ly=0,auto=true;
+  const reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const apply=()=>{o.style.transform=`rotateX(${rx}deg) rotateY(${ry}deg)`};
+  st.addEventListener('pointerdown',e=>{drag=true;auto=false;lx=e.clientX;ly=e.clientY;try{st.setPointerCapture(e.pointerId)}catch(x){}st.classList.add('grab')});
+  st.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-lx)*0.7;rx=Math.max(-55,Math.min(55,rx-(e.clientY-ly)*0.5));lx=e.clientX;ly=e.clientY;apply()});
+  const end=()=>{drag=false;st.classList.remove('grab')};
+  st.addEventListener('pointerup',end);st.addEventListener('pointercancel',end);
+  apply();
+  (function loop(t){if(!document.body.contains(st))return;if(auto&&!reduce){ry=Math.sin(t/1100)*30;rx=-6+Math.cos(t/1700)*6;apply()}requestAnimationFrame(loop)})(performance.now());
+}
+/* sliding-swap puzzle */
+let PZ=null,PZN=3;
+function puzzleMenu(){
+  stopPlay();
+  const f=funSave();
+  app.innerHTML=funHead('Poskladaj nástroj','#43d9a6')+`<div class="q"><h3>Obrázok nástroja sa rozsypal na dielky.</h3><p style="color:var(--muted);margin-top:6px">Klepni na dva dielky a vymenia sa. Správne položený dielik sa orámuje na zeleno. Poskladaj nástroj a zistíš, ako sa volá a do ktorej skupiny patrí.</p></div><div class="opts cols"><button class="btn primary" data-a="puzstart" data-n="3">Ľahké 3×3</button><button class="btn" data-a="puzstart" data-n="4">Ťažké 4×4</button></div>${f.puz?`<p class="foot">Poskladané nástroje: ${f.puz}</p>`:''}`;
+}
+function puzzleStart(n){
+  PZN=n;const prev=PZ&&PZ.id,ins=pick(INS.filter(i=>i.id!==prev),1)[0],N=n*n;
+  let ord;do{ord=shuffle([...Array(N).keys()])}while(ord.filter((v,i)=>v===i).length>Math.floor(N*0.25));
+  PZ={id:ins.id,n,ord,sel:-1,moves:0,t0:Date.now(),done:false,peek:false,secs:0};
+  drawPuzzle();
+  const iv=setInterval(()=>{const el=document.getElementById('ptime');if(!el||!PZ||PZ.done){clearInterval(iv);return}el.textContent=fmt(Math.floor((Date.now()-PZ.t0)/1000))},500);
+}
+function drawPuzzle(){
+  const {n,ord,sel,id}=PZ,i=insById(id),uri=artUri(id,true);
+  const tiles=ord.map((tile,pos)=>{const r=Math.floor(tile/n),c=tile%n,bx=c/(n-1)*100,by=r/(n-1)*100;return `<button class="tile ${pos===sel?'sel':''} ${PZ.done?'':tile===pos?'ok':''}" data-a="ptile" data-p="${pos}" aria-label="Dielik ${pos+1}" style="background-position:${bx}% ${by}%;background-size:${n*100}% ${n*100}%"></button>`}).join('');
+  const f=famOf(i.f);
+  const res=PZ.done?`<div class="fb ok" style="margin-top:14px"><b>Poskladané! ${esc(i.n)}</b>Patrí medzi ${esc(f.n.toLowerCase())} nástroje (${esc(f.s)}). ${esc(FINFO[i.f])} Ťahy: ${PZ.moves}, čas: ${fmt(PZ.secs)}.</div><div class="row" style="margin-top:12px"><button class="btn primary" data-a="puzstart" data-n="${PZ.n}">Ďalší nástroj</button><button class="btn" data-a="gal3d" data-id="${id}">Pozrieť v 3D</button><button class="btn" data-a="puz">Zmeniť náročnosť</button></div>`:'';
+  app.innerHTML=funHead('Poskladaj nástroj','#43d9a6')+`<div class="ptop"><span>Ťahy: <b id="pmoves">${PZ.moves}</b></span><span>Čas: <b id="ptime">${fmt(PZ.done?PZ.secs:Math.floor((Date.now()-PZ.t0)/1000))}</b></span>${PZ.done?'':`<button class="btn small" data-a="ppeek">${PZ.peek?'Skryť obrázok':'Ukáž obrázok'}</button>`}</div>${PZ.peek&&!PZ.done?`<div class="center"><img class="peek" src="${uri}" alt="Vzor obrázka"></div>`:''}<div class="pgrid ${PZ.done?'solved':''}" id="pg" style="--n:${n}">${tiles}</div>${res}`;
+  document.querySelectorAll('.tile').forEach(t=>{t.style.backgroundImage=`url("${uri}")`});
+}
+function ptile(b){
+  if(!PZ||PZ.done)return;const p=+b.dataset.p;
+  if(PZ.sel<0){PZ.sel=p}
+  else if(PZ.sel===p){PZ.sel=-1}
+  else{const o=PZ.ord,a=PZ.sel;[o[a],o[p]]=[o[p],o[a]];PZ.sel=-1;PZ.moves++;
+    if(o.every((v,k)=>v===k)){PZ.done=true;PZ.secs=Math.floor((Date.now()-PZ.t0)/1000);const f=funSave();f.puz=(f.puz||0)+1;persist();good();if(INSND[PZ.id])setTimeout(INSND[PZ.id],500)}
+  }
+  drawPuzzle();
+  if(PZ.done)window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'});
+}
+/* memory pairs */
+let PX=null;
+function pexeso(){
+  stopPlay();
+  const set=pick(INS,8);
+  PX={cards:shuffle(set.flatMap(i=>[{k:i.id,t:'p'},{k:i.id,t:'n'}])),open:[],done:new Set(),moves:0,lock:false,won:false};
+  drawPex();
+}
+function drawPex(){
+  const cards=PX.cards.map((c,idx)=>{const i=insById(c.k),face=c.t==='p'?`<img src="${artUri(c.k)}" alt="${esc(i.n)}" draggable="false">`:`<span>${esc(i.n)}</span>`;return `<button class="pxc" data-a="pxc" data-i="${idx}" aria-label="Karta ${idx+1}"><span class="pin"><span class="pback"></span><span class="pfront" style="--c:${FCOL[i.f]}">${face}</span></span></button>`}).join('');
+  app.innerHTML=funHead('Pexeso nástrojov','#ff6b6b')+`<p style="color:var(--muted);margin-bottom:10px">Ku každému obrázku nájdi jeho názov.</p><div class="ptop"><span>Ťahy: <b id="pxm">0</b></span><span>Nájdené páry: <b id="pxp">0</b> z 8</span></div><div class="pxg" id="pxg">${cards}</div><div id="pxwin"></div>`;
+}
+function updatePex(){
+  document.querySelectorAll('.pxc').forEach((el,idx)=>{const c=PX.cards[idx],ok=PX.done.has(c.k);el.classList.toggle('flip',ok||PX.open.includes(idx));el.classList.toggle('ok',ok);el.setAttribute('aria-label',(ok||PX.open.includes(idx))?(c.t==='p'?'Obrázok: ':'Názov: ')+insById(c.k).n:'Karta '+(idx+1))});
+  const m=document.getElementById('pxm'),p=document.getElementById('pxp');if(m)m.textContent=PX.moves;if(p)p.textContent=PX.done.size;
+}
+function pxc(b){
+  if(!PX||PX.lock||PX.won)return;const idx=+b.dataset.i,c=PX.cards[idx];
+  if(PX.open.includes(idx)||PX.done.has(c.k))return;
+  PX.open.push(idx);updatePex();
+  if(PX.open.length<2)return;
+  PX.moves++;const [a,d]=PX.open;
+  if(PX.cards[a].k===PX.cards[d].k){PX.done.add(c.k);PX.open=[];good();updatePex();
+    if(PX.done.size===8){PX.won=true;const f=funSave();if(!f.pex||PX.moves<f.pex)f.pex=PX.moves;persist();
+      document.getElementById('pxwin').innerHTML=`<div class="fb ok" style="margin-top:14px"><b>Všetky páry nájdené!</b>Potreboval si ${PX.moves} ťahov. Najlepší výsledok: ${f.pex} ťahov.</div><div class="row" style="margin-top:12px"><button class="btn primary" data-a="pex">Hrať znova</button><button class="btn" data-a="gal">Nástrojáreň 3D</button></div>`;
+      setTimeout(()=>{const t=nowT();[523,659,784,1047].forEach((f2,i)=>tone(f2,t+i*.12,.4,.15,'sine'))},150)}
+  }else{PX.lock=true;bad();updatePex();setTimeout(()=>{PX.open=[];PX.lock=false;updatePex()},950)}
+}
+Object.assign(ACT,{
+  gal(){gallery()},
+  galf(b){GF=b.dataset.id;gallery()},
+  gal3d(b){galDetail(b.dataset.id)},
+  galnav(b){const list=INS.filter(x=>GF==='all'||x.f===GF),i=(+b.dataset.i+(+b.dataset.d)+list.length)%list.length;galDetail(list[i].id)},
+  galsnd(b){INSND[b.dataset.id]&&INSND[b.dataset.id]()},
+  puz(){puzzleMenu()},
+  puzstart(b){puzzleStart(+b.dataset.n)},
+  ptile,
+  ppeek(){PZ.peek=!PZ.peek;drawPuzzle()},
+  pex(){pexeso()},
+  pxc
+});
 renderXp();home();
 </script>
-
 </html>
