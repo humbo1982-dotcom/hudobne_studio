@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Hudobné štúdio 5.D</title>
+<meta name="claude:search" content="Hravá pomôcka z hudobnej výchovy pre 5. ročník základnej školy. Žiaci v nej opakujú druhy piesní, ľudové piesne, noty a pomlčky, pieseň My sme malí muzikanti a hudobné nástroje. Hra vyzerá ako nahrávacie štúdio s kanálmi, hviezdami a záverečnou Zlatou platňou. Podobá sa na kvíz alebo vzdelávaciu hru.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Nunito:wght@400;600;800&display=swap">
+<style>
+/* Layout: a recording studio. Home is a mixing desk with five channel strips plus a gold-record finale; each strip opens a run of mini-games. */
+:root{
+  --bg:#14161b; --panel:#1d2128; --panel2:#262b34; --line:#343b47; --fg:#eef1f6; --muted:#a3adbd;
+  --amber:#ffb224; --mint:#43d9a6; --coral:#ff6b6b; --sky:#5bb6ff; --violet:#a78bfa; --gold:#ffd166;
+  --good:#43d9a6; --bad:#ff6b6b;
+  --font-display:'Bungee','Arial Black',system-ui,sans-serif;
+  --font-body:'Nunito',system-ui,-apple-system,'Segoe UI',sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:radial-gradient(900px 380px at 50% -120px,rgba(255,178,36,.10),transparent 70%);color:var(--fg);font:16px/1.5 var(--font-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:14px 48px}
+.wrap{max-width:760px;margin:0 auto}
+h1,h2,h3{font-family:var(--font-display);font-weight:400;letter-spacing:.02em;line-height:1.15;margin:0;text-wrap:balance}
+p{margin:0}
+.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-size:20px}
+.logo b{font-weight:400;font-size:13px;background:var(--amber);color:#1a1300;border-radius:6px;padding:3px 7px}
+.tools{display:flex;align-items:center;gap:10px}
+.xp{display:flex;gap:3px}
+.xp i{width:7px;height:16px;border-radius:2px;background:#2b303a}
+.xp i.on{background:var(--amber);box-shadow:0 0 6px rgba(255,178,36,.6)}
+.btn{font:inherit;font-weight:800;color:var(--fg);background:var(--panel2);border:2px solid var(--line);border-radius:12px;padding:11px 14px;cursor:pointer;min-height:46px;text-align:center}
+.btn:hover{border-color:var(--muted)}
+.btn:focus-visible,.strip:focus-visible,.chip:focus-visible,.key:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.btn.small{min-height:38px;padding:6px 12px;font-size:14px}
+.btn.primary{background:var(--amber);border-color:var(--amber);color:#1a1300}
+.btn:disabled{opacity:.55;cursor:default}
+.hello{display:grid;gap:14px;margin-bottom:22px}
+.hello h1{font-size:clamp(26px,6vw,38px)}
+.hello p{color:var(--muted);max-width:56ch}
+.nameform{display:flex;flex-wrap:wrap;gap:10px}
+.nameform input{flex:1 1 180px;min-width:0;font:inherit;font-weight:700;color:var(--fg);background:var(--panel);border:2px solid var(--line);border-radius:12px;padding:11px 14px}
+.nameform input:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.strips{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.strip{--c:var(--amber);display:flex;flex-direction:column;gap:6px;text-align:left;font:inherit;color:var(--fg);background:var(--panel);border:2px solid var(--line);border-top:6px solid var(--c);border-radius:14px;padding:14px;cursor:pointer;min-width:0}
+.strip:hover{border-color:var(--c)}
+.strip h3{font-size:16px}
+.strip span.sub{color:var(--muted);font-size:14px;line-height:1.35}
+.leds{display:flex;gap:6px;margin-top:auto;padding-top:8px}
+.led{width:13px;height:13px;border-radius:50%;background:#2b303a;border:1px solid #3d4452}
+.led.on{background:var(--c);border-color:var(--c);box-shadow:0 0 9px var(--c)}
+.boss{--c:var(--gold);margin-top:12px;width:100%;flex-direction:row;align-items:center;gap:14px;background:linear-gradient(100deg,#2a2411,var(--panel));border-top-width:2px}
+.boss.locked{opacity:.6;cursor:default;background:var(--panel)}
+.boss h3{font-size:18px;color:var(--gold)}
+.disc{flex:none;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle,var(--bg) 0 9%,var(--gold) 10% 16%,#b8892a 17% 46%,var(--gold) 47% 52%,#b8892a 53%)}
+.foot{margin-top:22px;color:var(--muted);font-size:14px}
+.hub{display:grid;gap:16px}
+.hub h2{font-size:clamp(22px,5vw,30px);color:var(--c)}
+.hub .lead{color:var(--muted)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.stagehead{display:grid;gap:10px;margin-bottom:16px}
+.stagehead .line{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.stitle{font-family:var(--font-display);font-size:16px;color:var(--c)}
+.stitle small{display:block;font-family:var(--font-body);font-weight:700;font-size:14px;color:var(--muted)}
+.rail{display:flex;gap:5px}
+.rail i{flex:1;height:7px;border-radius:4px;background:#2b303a}
+.rail i.done{background:var(--c)}
+.rail i.cur{background:var(--fg)}
+.qmeta{display:flex;justify-content:space-between;color:var(--muted);font-weight:700;font-size:14px;margin-bottom:8px}
+.lives{display:flex;gap:5px;align-items:center}
+.lives i{width:12px;height:12px;border-radius:50%;background:var(--bad);box-shadow:0 0 8px var(--bad)}
+.lives i.off{background:#2b303a;box-shadow:none}
+.q{background:var(--panel);border:2px solid var(--line);border-radius:14px;padding:18px;margin-bottom:12px}
+.q h3{font-family:var(--font-body);font-weight:800;font-size:clamp(18px,4.5vw,22px);line-height:1.3}
+.q .big{font-size:clamp(20px,5vw,26px);font-weight:800;line-height:1.3}
+.opts{display:grid;gap:10px}
+.opts.cols{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.opt{text-align:left;font-weight:700}
+.opt small{display:block;font-weight:600;color:var(--muted);font-size:13px}
+.opt.ok{background:rgba(67,217,166,.18);border-color:var(--good)}
+.opt.no{background:rgba(255,107,107,.18);border-color:var(--bad)}
+.opt.svgopt{display:flex;justify-content:center;align-items:center}
+.fb{border-radius:14px;padding:14px 16px;margin-top:12px;border:2px solid var(--line);font-weight:600}
+.fb.ok{border-color:var(--good);background:rgba(67,217,166,.10)}
+.fb.no{border-color:var(--bad);background:rgba(255,107,107,.10)}
+.fb b{display:block;margin-bottom:2px}
+.shake{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.rhy,.stf{max-width:100%;height:auto;color:var(--fg)}
+.center{display:flex;justify-content:center;margin:8px 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
+.chip{--k:var(--muted);font:inherit;color:var(--fg);background:var(--panel2);border:2px solid var(--k);border-radius:10px;padding:4px 9px 5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;min-width:44px;transition:transform .1s}
+.chip small{font-size:11px;font-weight:800;color:var(--k);text-transform:uppercase;letter-spacing:.06em}
+.chip span{font-weight:700;font-size:15px}
+.chip.rest{border-style:dashed;cursor:default;opacity:.7}
+.chip.hot{background:var(--k);transform:scale(1.1)}
+.chip.hot small,.chip.hot span{color:#14161b}
+.keys{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin:10px 0}
+.key{font:inherit;font-weight:800;font-size:18px;color:#14161b;background:var(--k);border:0;border-radius:12px;min-height:84px;cursor:pointer;min-width:0}
+.key:active{transform:scale(.96)}
+.dots{display:flex;gap:8px;justify-content:center;margin:10px 0}
+.dots i{width:14px;height:14px;border-radius:50%;background:#2b303a;border:1px solid #3d4452}
+.dots i.on{background:var(--amber);border-color:var(--amber)}
+.bubble{background:var(--panel2);border-radius:14px;padding:10px 14px;margin:8px 0;border-left:5px solid var(--sky)}
+.bubble small{display:block;color:var(--muted);font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.diff{color:var(--coral);font-weight:800}
+table.nb{border-collapse:collapse;width:100%;margin:8px 0}
+table.nb th,table.nb td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+.notes{display:grid;gap:12px}
+.note{background:var(--panel);border:2px solid var(--line);border-left:6px solid var(--c);border-radius:12px;padding:12px 16px}
+.note b{color:var(--c)}
+.note ul{margin:6px 0 0;padding-left:20px}
+.result{text-align:center;display:grid;gap:14px;justify-items:center;padding:12px 0}
+.result h2{font-size:clamp(24px,6vw,34px)}
+.result .leds{justify-content:center}
+.result .led{width:26px;height:26px}
+.cert{width:100%;border:3px solid var(--gold);border-radius:18px;padding:26px 18px;background:linear-gradient(160deg,#2f2810,var(--panel));display:grid;gap:10px;justify-items:center}
+.cert h2{color:var(--gold);font-size:clamp(26px,7vw,40px)}
+.cert .nm{font-family:var(--font-display);font-size:clamp(22px,6vw,32px)}
+.cert .disc{width:84px;height:84px}
+@media (max-width:420px){.key{min-height:72px;font-size:16px}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}.chip{transition:none}}
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div class="logo"><span>Hudobné štúdio</span><b>5.D</b></div>
+    <div class="tools">
+      <div class="xp" id="xp" role="img" aria-label="Získané hviezdy"></div>
+      <button class="btn small" id="sndbtn" data-a="snd" aria-pressed="true">Zvuk: zap.</button>
+    </div>
+  </header>
+  <main id="app"></main>
+</div>
+
+<script>
+"use strict";
+/* ---------- helpers & save ---------- */
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+let save={name:'',stars:{},boss:null,sound:true};
+try{Object.assign(save,JSON.parse(localStorage.getItem('hs5d')||'{}'))}catch(e){}
+const persist=()=>{try{localStorage.setItem('hs5d',JSON.stringify(save))}catch(e){}};
+
+/* ---------- audio (synthesised in the browser) ---------- */
+let ac=null;
+function A(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(ac&&ac.state==='suspended')ac.resume();return ac}
+function env(g,t,a,d,peak){g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(0.0001,t+a+d)}
+function tone(f,t,d,peak,type){const c=A();if(!c||!save.sound)return;const o=c.createOscillator(),g=c.createGain();o.type=type||'triangle';o.frequency.value=f;o.connect(g);g.connect(c.destination);env(g,t,0.01,d,peak);o.start(t);o.stop(t+d+0.05)}
+function noise(t,d,hp,peak){const c=A();if(!c||!save.sound)return;const n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),ch=b.getChannelData(0);for(let i=0;i<n;i++)ch[i]=Math.random()*2-1;const s=c.createBufferSource();s.buffer=b;const f=c.createBiquadFilter();f.type='highpass';f.frequency.value=hp;const g=c.createGain();s.connect(f);f.connect(g);g.connect(c.destination);env(g,t,0.003,d,peak);s.start(t)}
+const SND={
+  bubon(t){const c=A();if(!c||!save.sound)return;const o=c.createOscillator(),g=c.createGain();o.type='sine';o.frequency.setValueAtTime(170,t);o.frequency.exponentialRampToValueAtTime(55,t+0.22);o.connect(g);g.connect(c.destination);env(g,t,0.005,0.32,0.7);o.start(t);o.stop(t+0.45);noise(t,0.05,1500,0.12)},
+  triangel(t){[2800,5900,8300].forEach((f,i)=>tone(f,t,1.5-i*0.35,0.07,'sine'))},
+  drievka(t){tone(1900,t,0.07,0.4,'sine');tone(2350,t,0.05,0.2,'sine')},
+  zvonkohra(t){[1568,1568*2.76,1568*5.4].forEach((f,i)=>tone(f,t,0.9-i*0.25,0.14/(i+1),'sine'))},
+  cinely(t){noise(t,1.1,5000,0.3)},
+  tick(t){tone(1300,t,0.03,0.06,'sine')}
+};
+const NOTE={do:261.63,re:293.66,mi:329.63,fa:349.23,so:392,la:440,ti:493.88,do2:523.25};
+const NCOL={do:'#ff6b6b',re:'#ff9f43',mi:'#ffd166',fa:'#43d9a6',so:'#5bb6ff',la:'#a78bfa',ti:'#f78fb3',do2:'#ff6b6b'};
+function pn(name,t,d){const f=NOTE[name];if(!f||!A())return;d=d||0.55;tone(f,t,d,0.3,'triangle');tone(f*2,t,d*0.6,0.05,'sine')}
+function nowT(){return A()?A().currentTime+0.03:0}
+const good=()=>{const t=nowT();tone(784,t,0.18,0.18,'sine');tone(1175,t+0.1,0.3,0.18,'sine')};
+const bad=()=>{const t=nowT();tone(170,t,0.28,0.16,'sawtooth')};
+let timers=[];
+function stopPlay(){timers.forEach(clearTimeout);timers=[];document.querySelectorAll('.chip.hot').forEach(c=>c.classList.remove('hot'))}
+function playSeq(items,beatMs){stopPlay();const c=A();if(!c)return;const t0=c.currentTime+0.1;items.forEach((it,i)=>{if(it.n)pn(it.n,t0+i*beatMs/1000,beatMs/1000*0.95);timers.push(setTimeout(()=>{document.querySelectorAll('.chip.hot').forEach(x=>x.classList.remove('hot'));if(it.el)it.el.classList.add('hot')},i*beatMs+100))});timers.push(setTimeout(stopPlay,items.length*beatMs+250))}
+const BEATS={w:4,h:2,q:1,e:.5};
+function playRhythm(p){const c=A();if(!c)return;const beat=0.62,t0=c.currentTime+0.15;for(let b=0;b<4;b++)SND.tick(t0+b*beat);let t=0;p.forEach(it=>{if(!it.r)SND.bubon(t0+t*beat);t+=BEATS[it.d]})}
+
+/* ---------- notation drawing (SVG) ---------- */
+function restSvg(d,cx,y){
+  if(d==='w')return `<rect x="${cx-9}" y="${y}" width="18" height="7" fill="currentColor"/>`;
+  if(d==='h')return `<rect x="${cx-9}" y="${y-7}" width="18" height="7" fill="currentColor"/>`;
+  if(d==='q')return `<path d="M${cx-3} ${y-17} L${cx+4} ${y-8} L${cx-3} ${y} L${cx+4} ${y+9} Q${cx-5} ${y+8} ${cx-3} ${y+17}" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round"/>`;
+  return `<circle cx="${cx-3}" cy="${y-9}" r="3.2" fill="currentColor"/><path d="M${cx+4} ${y-14} L${cx-3} ${y+8}" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>`;
+}
+function rhy(items,o){
+  o=o||{};const GAP={w:84,h:58,q:38,e:30},y=46;let x=24;const pos=[];
+  items.forEach(it=>{pos.push(x);x+=it.ph?46:GAP[it.d]});
+  const end=x+2;let g='',used={};
+  items.forEach((it,i)=>{
+    const cx=pos[i];
+    if(it.ph){g+=`<rect x="${cx-14}" y="${y-24}" width="38" height="46" rx="8" fill="none" stroke="#ffb224" stroke-width="2.5" stroke-dasharray="5 4"/><text x="${cx+5}" y="${y+9}" text-anchor="middle" font-size="28" font-weight="800" fill="#ffb224">?</text>`;return}
+    if(it.r){g+=restSvg(it.d,cx,y);return}
+    if(it.d==='w'){g+=`<ellipse cx="${cx}" cy="${y}" rx="10" ry="6.5" fill="none" stroke="currentColor" stroke-width="2.6"/>`;return}
+    const filled=it.d!=='h';
+    g+=`<ellipse cx="${cx}" cy="${y}" rx="7.5" ry="5.5" transform="rotate(-20 ${cx} ${y})" fill="${filled?'currentColor':'none'}" stroke="currentColor" stroke-width="2.2"/><line x1="${cx+6.8}" y1="${y-1}" x2="${cx+6.8}" y2="${y-34}" stroke="currentColor" stroke-width="2.2"/>`;
+    if(it.d==='e'&&!used[i]){const nx=items[i+1];
+      if(nx&&nx.d==='e'&&!nx.r&&!nx.ph){used[i+1]=1;g+=`<line x1="${cx+6.8}" y1="${y-34}" x2="${pos[i+1]+6.8}" y2="${y-34}" stroke="currentColor" stroke-width="5"/>`}
+      else g+=`<path d="M${cx+6.8} ${y-34} q12 8 7 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>`}
+  });
+  const bars=o.bars===false?'':`<line x1="8" y1="${y-16}" x2="8" y2="${y+16}" stroke="currentColor" stroke-width="2"/><line x1="${end}" y1="${y-16}" x2="${end}" y2="${y+16}" stroke="currentColor" stroke-width="2.5"/>`;
+  const w=end+10;
+  return `<svg class="rhy" viewBox="0 0 ${w} 92" width="${w}" role="img" aria-label="${esc(o.label||'rytmus')}"><line x1="${o.bars===false?4:8}" y1="${y}" x2="${end}" y2="${y}" stroke="#a3adbd" stroke-width="1.6"/>${bars}${g}</svg>`;
+}
+const SOL=['do','re','mi','fa','so','la','ti','do'], BOOK=['c¹','d¹','e¹','f¹','g¹','a¹','h¹','c²'];
+function staff(n){
+  const ys=[30,42,54,66,78],cy=90-n*6,cx=118;
+  let g=ys.map(y=>`<line x1="10" x2="200" y1="${y}" y2="${y}" stroke="#a3adbd" stroke-width="1.6"/>`).join('');
+  if(n===0)g+=`<line x1="${cx-15}" x2="${cx+15}" y1="${cy}" y2="${cy}" stroke="currentColor" stroke-width="1.8"/>`;
+  g+=`<ellipse cx="${cx}" cy="${cy}" rx="7.5" ry="5.5" transform="rotate(-20 ${cx} ${cy})" fill="currentColor"/>`;
+  g+=n<=4?`<line x1="${cx+6.8}" y1="${cy-1}" x2="${cx+6.8}" y2="${cy-34}" stroke="currentColor" stroke-width="2.2"/>`:`<line x1="${cx-6.8}" y1="${cy+1}" x2="${cx-6.8}" y2="${cy+34}" stroke="currentColor" stroke-width="2.2"/>`;
+  return `<svg class="stf" viewBox="0 0 210 120" width="260" role="img" aria-label="tón na notovej osnove"><text x="14" y="21" font-size="11" fill="#a3adbd" font-family="Nunito,sans-serif">husľový kľúč</text>${g}</svg>`;
+}
+
+/* ---------- content ---------- */
+const FAM=[
+ {id:'str',n:'Strunové',s:'chordofóny',items:['husle','viola','bendžo','gitara','violončelo','kontrabas','harfa','lutna','cimbal','klavír','mandolína','ukulele']},
+ {id:'idi',n:'Samozvučné',s:'idiofóny',items:['zvonkohra','xylofón','činely','marimba','ozvučné drievka','triangel']},
+ {id:'mem',n:'Blanozvučné',s:'membránofóny',items:['bicia sada','bongo']},
+ {id:'ele',n:'Elektrické',s:'elektrofóny',items:['elektrická gitara','elektrický klavír','syntetizátor']},
+ {id:'aer',n:'Dychové',s:'aerofóny',items:['akordeón','gajdy','organ','trúbka','pozauna','hoboj','klarinet','lesný roh','tuba','fagot','pikola','flauta','saxofón','fujara']}
+];
+const famCards=()=>{const all=[];FAM.forEach(f=>f.items.forEach(t=>all.push({t,b:f.id})));const first=FAM.map(f=>pick(all.filter(c=>c.b===f.id),1)[0]);const rest=pick(all.filter(c=>!first.includes(c)),5);return shuffle(first.concat(rest))};
+const FAMB=FAM.map(f=>({id:f.id,n:f.n,s:f.s}));
+
+const SONGB=[{id:'lud',n:'Ľudová'},{id:'um',n:'Umelá'},{id:'pop',n:'Populárna'},{id:'zl',n:'Zľudovená'}];
+const SONGC=[
+ {t:'Nikto nevie, kto zložil jej hudbu ani text. Vznikla dávno.',b:'lud',why:'Autor je neznámy, preto jej hovoríme ľudová.'},
+ {t:'Skladateľ napísal hudbu aj text a jeho meno je známe.',b:'um',why:'Pri umelej piesni poznáme autora hudby aj textu.'},
+ {t:'Pozná ju každý a všetci ju majú radi.',b:'pop',why:'Všeobecne známa a obľúbená pieseň je populárna.'},
+ {t:'Autora poznáme, ale pieseň znie tak ľudovo, že ju väčšina ľudí považuje za ľudovú.',b:'zl',why:'To je zľudovená pieseň.'},
+ {t:'Detská pieseň My sme malí muzikanti',b:'lud',why:'Je to detská ľudová pieseň, autor je neznámy.'},
+ {t:'Pieseň Keby som bol vtáčkom od Mikuláša Schneidera-Trnavského',b:'zl',why:'Autora poznáme, no pieseň už ľudia pokladajú za ľudovú, preto je zľudovená.'},
+ {t:'Slovenská pieseň Spievanky, spievanky',b:'lud',why:'Je to slovenská ľudová pieseň.'},
+ {t:'Autor textu aj hudby je známy a pieseň je zapísaná pod jeho menom.',b:'um',why:'Známy autor znamená umelá pieseň.'}
+];
+const KINDB=[{id:'sv',n:'Svadobná'},{id:'za',n:'Žartovná'},{id:'pr',n:'Pracovná'},{id:'vo',n:'Vojenská'},{id:'lu',n:'Ľúbostná'},{id:'us',n:'Uspávanka'}];
+const KINDC=[
+ {t:'Mama spieva bábätku, aby zaspalo.',b:'us',why:'Spieva sa pri uspávaní dieťaťa: uspávanka.'},
+ {t:'Spieva sa na svadbe.',b:'sv',why:'Pieseň k svadbe je svadobná.'},
+ {t:'Ľudia ju spievali pri práci.',b:'pr',why:'Vznikla pri práci: pracovná pieseň.'},
+ {t:'Spievali ju vojaci.',b:'vo',why:'To je vojenská pieseň.'},
+ {t:'Chlapec v nej spieva dievčaťu o svojej láske.',b:'lu',why:'Pieseň o láske je ľúbostná.'},
+ {t:'Má smiešny text a všetkých rozosmeje.',b:'za',why:'Pieseň so smiešnym obsahom je žartovná.'}
+];
+const RHB=[{id:'ry',n:'Rytmický'},{id:'me',n:'Melodický'}];
+const RHC=[
+ {t:'palički',b:'ry'},{t:'rumba gule',b:'ry'},{t:'drevený blok',b:'ry'},{t:'triangel',b:'ry'},{t:'bubienok',b:'ry'},{t:'školská lavica',b:'ry',why:'Aj školská lavica sa dá použiť ako rytmický nástroj.'},
+ {t:'zvonkohra',b:'me'},{t:'zobcová flauta',b:'me'},{t:'xylofón',b:'me'},{t:'klavír',b:'me'}
+].map(c=>Object.assign({why:c.b==='ry'?'Dá sa na ňom zahrať rytmus, ale nie melódia.':'Dá sa na ňom zahrať melódia.'},c));
+
+const Q={
+ piesne:[
+  {q:'Kto je interpret piesne?',o:['Ten, kto pieseň hrá alebo spieva','Ten, kto ju napísal','Ten, kto ju počúva','Ten, kto ju predáva'],why:'Interpret pieseň hrá alebo spieva. Môže to byť aj hudobná skupina.'},
+  {q:'Ako sa volá hudobná skupina, ktorá hrá a spieva piesne?',o:['Kapela','Interpret sólo','Partitúra','Takt'],why:'Hudobná skupina je kapela.'},
+  {q:'Pri ktorej piesni poznáme autora hudby aj textu?',o:['Pri umelej','Pri ľudovej','Pri detskej riekanke','Pri žiadnej'],why:'Umelá pieseň má známeho autora.'},
+  {q:'Prečo sa niektorej piesni hovorí ľudová?',o:['Lebo nie je jasné, kto ju zložil','Lebo ju spieva veľa ľudí v rádiu','Lebo je veľmi nová','Lebo ju napísal ľudový skladateľ'],why:'Autor je neznámy, pripisujeme ju všeobecne ľuďom.'},
+  {q:'Kto napísal pieseň Keby som bol vtáčkom?',o:['Mikuláš Schneider-Trnavský','Ján Cikker','Eugen Suchoň','Alexander Moyzes'],why:'Autorom je Mikuláš Schneider-Trnavský. Pieseň zľudovela.'},
+  {q:'Ktorá kapela hrá pieseň Mám ja orech?',o:['Hrdza','Arzén','Peter Dvorský','Ilja Zeljenka'],why:'Pieseň Mám ja orech hrá kapela Hrdza.'},
+  {q:'Kto je autorom skladby Musica slovaca?',o:['Ilja Zeljenka','Mikuláš Schneider-Trnavský','Tomáš Bezdeda','Eugen Suchoň'],why:'Musica slovaca napísal Ilja Zeljenka. Využil v nej ľudové motívy.'}
+ ],
+ vznik:[
+  {q:'Ako sa šírili ľudové piesne, keď nebola nahrávacia technika?',o:['Ústnym podaním z generácie na generáciu','Cez rádio','Cez internet','Na kompaktných diskoch'],why:'Ľudia si ich odovzdávali spevom. Hovoríme tomu ústne podanie alebo tradovanie.'},
+  {q:'Prečo sa texty ľudových piesní časom menili?',o:['Ľudia si ich pamätali len z počutia, zabúdali a prerábali ich','Lebo ich menili učitelia','Lebo sa nikdy nespievali','Lebo ich cenzor prepísal'],why:'Presne to si ukázala hra Hluchý telefón.'},
+  {q:'Kto dnes udržiava tradície ľudových piesní a tancov?',o:['Folklórne súbory','Bicie sady','Rádiá','Elektrické gitary'],why:'Nositeľmi a udržiavateľmi tradícií sú folklórne súbory.'},
+  {q:'Pri ktorej príležitosti vznikali ľudové piesne?',o:['Pri práci','Pri pozeraní televízie','Pri hraní počítačových hier','Pri nákupe v obchode'],why:'Vznikali pri práci, pri narodení dieťaťa, pri uspávaní a pri oslavách.'},
+  {q:'Čo znamená, že pieseň zľudovela?',o:['Ľudia zabudli na autora a začali ju považovať za ľudovú','Pieseň sa stratila','Pieseň sa preložila','Pieseň sa zrýchlila'],why:'Texty sa menili, autor sa zabudol a pieseň sa stala ľudovou.'},
+  {q:'Čo znamená pojem ústna tradícia?',o:['Odovzdávanie piesní spevom z generácie na generáciu','Zapisovanie piesní do zošita','Predaj nahrávok','Hra na bicie'],why:'Ústna tradícia je odovzdávanie bez písania a bez nahrávania.'}
+ ],
+ muzikanti:[
+  {q:'Koľko hudobných nástrojov sa spomína v texte piesne My sme malí muzikanti?',o:['3: bubienok, husle, píšťalka','2: husle a flauta','4: bubon, gitara, husle, píšťalka','5: aj klavír a trúbka'],why:'V texte je bubienok, husličky (husle) a píšťalka.'},
+  {q:'Koľko rôznych tónov sa použilo v piesni My sme malí muzikanti?',o:['6','4','8','3'],why:'Zaznie do, re, mi, fa, so a la. To je šesť rôznych tónov.'},
+  {q:'V akom takte je pieseň My sme malí muzikanti napísaná?',o:['4/4','3/4','2/4','6/8'],why:'V takte sú štyri doby, preto 4/4. Pieseň Spievanky, spievanky je v 2/4.'},
+  {q:'Dve skupiny sa v speve striedajú po dvoch taktoch. Na akom princípe spievajú?',o:['Na princípe ozveny','Na princípe refrénu','Na princípe sólo','Na princípe ticha'],why:'Skupiny sa striedajú ako ozvena.'},
+  {q:'Čo je partitúra?',o:['Spoločný notový zápis všetkých nástrojov','Zbierka textov piesní','Zoznam žiakov','Druh hudobného nástroja'],why:'V partitúre sú zapísané všetky nástroje v spoločnom notovom zápise.'},
+  {q:'Ktorý predmet v škole sa dá využiť ako rytmický nástroj?',o:['Školská lavica','Tabuľa','Taška','Okno'],why:'Rytmickým nástrojom môže byť školská lavica alebo aj ľudské telo (tlieskanie).'}
+ ],
+ noty:[
+  {q:'Koľko dôb trvá celá nota?',o:['4 doby','2 doby','1 doba','pol doby'],why:'Celá nota trvá 4 doby. Polová 2, štvrťová 1, osminová pol doby.'},
+  {q:'Koľko dôb trvá polová pomlčka?',o:['2 doby','4 doby','1 doba','pol doby'],why:'Pomlčky majú rovnaké hodnoty ako noty. Polová pomlčka sa rovná 2 dobám.'},
+  {q:'Koľko dôb trvá osminová nota?',o:['Pol doby','1 dobu','2 doby','4 doby'],why:'Osminová nota je najkratšia: pol doby.'},
+  {q:'Dve osminové noty trvajú spolu ako…',o:['jedna štvrťová nota','jedna polová nota','jedna celá nota','dve štvrťové noty'],why:'Pol doby + pol doby = 1 doba.'}
+ ],
+ nastroje:[
+  {q:'Do ktorej skupiny patrí klavír?',o:['Strunové (chordofóny)','Dychové (aerofóny)','Samozvučné (idiofóny)','Elektrické (elektrofóny)'],why:'Klavír je strunový nástroj.'},
+  {q:'Ako sa odborne volajú dychové nástroje?',o:['Aerofóny','Chordofóny','Idiofóny','Membránofóny'],why:'Dychové nástroje sú aerofóny.'},
+  {q:'Ako sa odborne volajú strunové nástroje?',o:['Chordofóny','Aerofóny','Elektrofóny','Idiofóny'],why:'Strunové nástroje sú chordofóny.'},
+  {q:'Ktorý nástroj patrí medzi elektrické (elektrofóny)?',o:['Syntetizátor','Gajdy','Marimba','Cimbal'],why:'Syntetizátor, elektrická gitara a elektrický klavír sú elektrofóny.'},
+  {q:'Bongo a bicia sada patria medzi…',o:['blanozvučné nástroje','samozvučné nástroje','dychové nástroje','strunové nástroje'],why:'Zvuk vzniká chvením napnutej blany: membránofóny.'},
+  {q:'Triangel, činely a xylofón patria medzi…',o:['samozvučné nástroje','blanozvučné nástroje','dychové nástroje','elektrické nástroje'],why:'Zvučí samotné telo nástroja: idiofóny.'}
+ ]
+};
+const conv=(cards,buckets,pre)=>cards.map(c=>({q:(pre||'Do ktorej skupiny patrí: ')+c.t+'?',o:[buckets.find(b=>b.id===c.b).n].concat(shuffle(buckets.filter(b=>b.id!==c.b)).slice(0,3).map(b=>b.n)),why:c.why||''}));
+const PUZ=[
+ {bar:[{d:'h'},{d:'q'}],opts:[{d:'q'},{d:'h'},{d:'w'},{d:'e'}],ans:'q',why:'Takt má 4 doby. Polová (2) a štvrťová (1) sú spolu 3. Chýba 1 doba, teda štvrťová nota.'},
+ {bar:[{d:'q'},{d:'q'}],opts:[{d:'h'},{d:'q'},{d:'w'},{d:'e'}],ans:'h',why:'1 + 1 = 2. Chýbajú 2 doby, teda polová nota.'},
+ {bar:[{d:'q'},{d:'q'},{d:'q'},{d:'e'}],opts:[{d:'e'},{d:'q'},{d:'h'},{d:'w'}],ans:'e',why:'3 a pol doby je v takte. Chýba pol doby, teda osminová nota.'},
+ {bar:[{d:'h'}],opts:[{d:'h',r:1},{d:'q',r:1},{d:'w',r:1},{d:'e',r:1}],ans:'h',rest:1,why:'Polová nota má 2 doby, chýbajú ďalšie 2: polová pomlčka. Sedí na čiare.'},
+ {bar:[{d:'q'},{d:'q'},{d:'q'}],opts:[{d:'q',r:1},{d:'h',r:1},{d:'w',r:1},{d:'e',r:1}],ans:'q',rest:1,why:'Tri doby sú zahrané, chýba 1 doba ticha: štvrťová pomlčka.'}
+];
+const PAT=[
+ [{d:'q'},{d:'q'},{d:'q'},{d:'q'}],[{d:'h'},{d:'q'},{d:'q'}],[{d:'q'},{d:'q'},{d:'h'}],[{d:'q'},{d:'e'},{d:'e'},{d:'q'},{d:'q'}],
+ [{d:'q'},{d:'q',r:1},{d:'q'},{d:'q'}],[{d:'h'},{d:'h'}],[{d:'q'},{d:'q'},{d:'q'},{d:'q',r:1}],[{d:'w'}]
+];
+const SNDN=[{id:'bubon',n:'bubon'},{id:'triangel',n:'triangel'},{id:'drievka',n:'ozvučné drievka'},{id:'zvonkohra',n:'zvonkohra'},{id:'cinely',n:'činely'}];
+const SONG=[
+ {s:'My|sme|ma-|lí|mu-|zi-|kan-|ti,|my|vie-|me|aj|pek-|ne|hrať',n:'do re mi fa so la so mi so fa mi re do mi re',rest:1},
+ {s:'na|bu-|bie-|nok|za-|bub-|no-|vať,|na|hus-|lič-|ky|fid-|lo-|vať',n:'do re mi fa so la so mi so fa mi re do do do',rest:1},
+ {s:'Na|tie|hus-|le|fid-|li,|fid-|li,|na|píš-|tal-|ku|nid-|li,|nid-|li',n:'re re re re re mi fa re mi mi mi mi mi fa so mi'},
+ {s:'na|bu-|bie-|nok|tram-|tá-|rom,|·|až|sa|tra-|sie|ce-|lý|dom|·',n:'do re mi fa so la so - so fa mi re do do do -'}
+];
+const ECHO=[['do','re','mi','fa'],['so','la','so','mi'],['so','fa','mi','re'],['re','mi','fa','re']];
+const TEL=['Spievanky, spievanky, kde ste sa vzali','Spievanky, spievanky, kde ste sa brali','Spievanky, spievanky, kde sa tu brali','Spievačky, spievanky, kde sa tu hrali','Spievačky, spievačky, kde sa hrali'];
+const TELN=['Adam','Lucka','Peter','Nina'];
+
+const NB={
+ piesne:`<div class="note"><b>Ľudová pieseň</b><br>Autora hudby ani textu nepoznáme. Prisudzujeme ju všeobecne ľuďom.</div>
+ <div class="note"><b>Umelá pieseň</b><br>Poznáme autora hudby aj textu.</div>
+ <div class="note"><b>Populárna pieseň</b><br>Je všeobecne známa a obľúbená.</div>
+ <div class="note"><b>Zľudovená pieseň</b><br>Autora poznáme, ale pieseň sa podobá ľudovej tak, že ju už väčšina ľudí za ľudovú považuje. Príklad: Keby som bol vtáčkom (Mikuláš Schneider-Trnavský).</div>
+ <div class="note"><b>Interpret</b><br>Človek, ktorý pieseň hrá alebo spieva. Môže to byť aj hudobná skupina, teda kapela.</div>
+ <div class="note"><b>Ukážky na vypočutie</b><ul><li>Ilja Zeljenka: Musica slovaca</li><li>Arzén: Páslo dievča pávy</li><li>Hrdza: Mám ja orech</li><li>Keby som bol vtáčkom (spieva Peter Dvorský a Tomáš Bezdeda)</li></ul>Ľudovou hudbou sa inšpirovali skladatelia vážnej hudby aj kapely populárnej hudby.</div>`,
+ vznik:`<div class="note"><b>Ako vznikali ľudové piesne</b><br>Súviseli so životom obyčajných ľudí. Spevom vyjadrovali nálady a pocity. Vznikali pri práci, pri narodení dieťaťa, pri uspávaní, na svadbách, krstinách a pohreboch.</div>
+ <div class="note"><b>Druhy podľa obsahu</b><br>svadobné, žartovné, pracovné, vojenské, ľúbostné, uspávanky.</div>
+ <div class="note"><b>Tradovanie</b><br>Nebola nahrávacia technika a väčšina ľudí nevedela písať ani čítať. Piesne sa šírili ústnym podaním z generácie na generáciu. Texty sa menili a autor sa zabudol. Takto piesne zľudoveli.</div>
+ <div class="note"><b>Dnes</b><br>Tradície udržiavajú folklórne súbory.</div>`,
+ muzikanti:`<div class="note"><b>My sme malí muzikanti</b><br>Detská ľudová pieseň v 4/4 takte. Použité tóny: do, re, mi, fa, so, la (6 rôznych). V texte sú 3 nástroje: bubienok, husličky a píšťalka.</div>
+ <div class="note"><b>Rytmické nástroje</b><br>palički, rumba gule, činely, bubienok, drevený blok, triangel. Dá sa použiť aj školská lavica alebo ľudské telo.</div>
+ <div class="note"><b>Melodické nástroje</b><br>zvonkohra, zobcová flauta a iné. Zahráš na nich melódiu.</div>
+ <div class="note"><b>Partitúra</b><br>Spoločný notový zápis všetkých nástrojov. Ak nemáš tie isté nástroje, môžeš ich nahradiť inými. Kto práve nehrá, spieva.</div>`,
+ noty:`<div class="note"><b>Hodnoty nôt a pomlčiek</b><table class="nb"><tr><th>Nota aj pomlčka</th><th>Doby</th></tr><tr><td>celá</td><td>4</td></tr><tr><td>polová</td><td>2</td></tr><tr><td>štvrťová</td><td>1</td></tr><tr><td>osminová</td><td>pol doby</td></tr></table>Celá pomlčka visí pod čiarou, polová na nej sedí.</div>
+ <div class="note"><b>Tóny na osnove</b><br>c¹ = do, d¹ = re, e¹ = mi, f¹ = fa, g¹ = so, a¹ = la, h¹ = ti, c² = do. Tón c¹ má pomocnú linku pod osnovou.</div>`,
+ nastroje:`<div class="note"><b>Päť skupín nástrojov</b><ul><li><b>Strunové (chordofóny)</b>: husle, viola, bendžo, gitara, violončelo, kontrabas, harfa, lutna, cimbal, klavír, mandolína, ukulele</li><li><b>Samozvučné (idiofóny)</b>: zvonkohra, xylofón, činely, marimba, ozvučné drievka, triangel</li><li><b>Blanozvučné (membránofóny)</b>: bicia sada, bongo</li><li><b>Elektrické (elektrofóny)</b>: elektrická gitara, elektrický klavír, syntetizátor</li><li><b>Dychové (aerofóny)</b>: akordeón, gajdy, organ, trúbka, pozauna, hoboj, klarinet, lesný roh, tuba, fagot, pikola, flauta, saxofón, fujara</li></ul></div>
+ <div class="note"><b>Počúvaj skutočné nástroje</b><br>V učebnici na stranách 64 a 65 sú QR kódy s ukážkami zvuku každého nástroja.</div>`
+};
+
+const MS=[
+ {id:'piesne',name:'Druhy piesní',sub:'ľudová, umelá, populárna, interpret',color:'#ffb224',lead:'Rozpoznaj, odkiaľ pieseň pochádza a kto ju hrá.',stages:[
+   {kind:'sort',title:'Roztrieď piesne',buckets:SONGB,cards:SONGC,pick:8},
+   {kind:'quiz',title:'Hudobný kvíz',items:Q.piesne,pick:6}]},
+ {id:'vznik',name:'Ako vznikajú ľudové piesne',sub:'tradovanie, ústne podanie, druhy',color:'#43d9a6',lead:'Zisti, ako sa pieseň dostala až k nám.',stages:[
+   {kind:'tel',title:'Hluchý telefón'},
+   {kind:'sort',title:'Aká je to pieseň?',buckets:KINDB,cards:KINDC,pick:6,cols:true},
+   {kind:'quiz',title:'Hudobný kvíz',items:Q.vznik,pick:5}]},
+ {id:'muzikanti',name:'My sme malí muzikanti',sub:'pieseň, rytmus, nástroje',color:'#ff6b6b',lead:'Zahraj si pieseň a vyskúšaj rytmické aj melodické nástroje.',stages:[
+   {kind:'karaoke',title:'Počúvaj a spievaj'},
+   {kind:'echo',title:'Zahraj po mne'},
+   {kind:'sort',title:'Rytmický alebo melodický?',buckets:RHB,cards:RHC,pick:8},
+   {kind:'quiz',title:'Hudobný kvíz',items:Q.muzikanti,pick:5}]},
+ {id:'noty',name:'Noty a pomlčky',sub:'hodnoty, takt, tóny na osnove',color:'#5bb6ff',lead:'Doplň takty a nauč sa čítať tóny.',stages:[
+   {kind:'fill',title:'Doplň takt'},
+   {kind:'rhy',title:'Ktorý rytmus zaznel?'},
+   {kind:'staff',title:'Aký je to tón?'},
+   {kind:'quiz',title:'Hudobný kvíz',items:Q.noty,pick:4}]},
+ {id:'nastroje',name:'Hudobné nástroje',sub:'päť skupín nástrojov',color:'#a78bfa',lead:'Zaraď každý nástroj do správnej skupiny.',stages:[
+   {kind:'sort',title:'Roztrieď nástroje',buckets:FAMB,cards:null,gen:famCards,cols:true},
+   {kind:'snd',title:'Poznaj podľa zvuku'},
+   {kind:'quiz',title:'Hudobný kvíz',items:Q.nastroje,pick:5}]}
+];
+
+/* ---------- state ---------- */
+let S=null;
+const stars=id=>save.stars[id]||0;
+const totalStars=()=>MS.reduce((s,m)=>s+stars(m.id),0);
+const bossOpen=()=>MS.every(m=>stars(m.id)>=1);
+function renderXp(){const t=totalStars();document.getElementById('xp').innerHTML=Array.from({length:15},(_,i)=>`<i class="${i<t?'on':''}"></i>`).join('');document.getElementById('xp').setAttribute('aria-label','Získané hviezdy: '+t+' z 15');const b=document.getElementById('sndbtn');b.textContent='Zvuk: '+(save.sound?'zap.':'vyp.');b.setAttribute('aria-pressed',String(!!save.sound))}
+const leds=(n,c)=>`<div class="leds" style="--c:${c}" aria-label="Hviezdy: ${n} z 3">${[0,1,2].map(i=>`<span class="led ${i<n?'on':''}"></span>`).join('')}</div>`;
+
+/* ---------- screens ---------- */
+function home(){
+  stopPlay();S=null;renderXp();
+  const hello=save.name?`<h1>Ahoj, ${esc(save.name)}!</h1><p>Vitaj v štúdiu. Každý kanál je jedna misia. Splň všetky päť a nahraj Zlatú platňu.</p>`:
+  `<h1>Vitaj v hudobnom štúdiu 5.D</h1><p>Si producent nového albumu. Ako ťa máme volať?</p><form class="nameform" data-form="name"><input id="nm" name="nm" maxlength="20" placeholder="Tvoje meno" autocomplete="off" aria-label="Tvoje meno"><button class="btn primary" type="submit">Vstúpiť do štúdia</button></form>`;
+  const strips=MS.map(m=>`<button class="strip" style="--c:${m.color}" data-a="open" data-id="${m.id}"><h3>${esc(m.name)}</h3><span class="sub">${esc(m.sub)}</span>${leds(stars(m.id),m.color)}</button>`).join('');
+  const open=bossOpen();
+  const boss=`<button class="strip boss ${open?'':'locked'}" data-a="${open?'boss':'lockedboss'}" ${open?'':'aria-disabled="true"'}><span class="disc"></span><span><h3>Zlatá platňa</h3><span class="sub">${save.boss?'Splnené '+esc(save.boss.date)+'. Môžeš to skúsiť znova.':open?'Záverečné nahrávanie: 15 otázok, 3 životy.':'Odomkne sa, keď získaš aspoň jednu hviezdu v každom kanáli.'}</span></span></button>`;
+  app.innerHTML=`<div class="hello">${hello}</div><div class="strips">${strips}</div>${boss}<p class="foot">Hviezdy aj meno sa ukladajú v tomto prehliadači. Zvuky sú vytvorené priamo v hre. Ak nič nepočuješ, zvýš hlasitosť alebo vypni tichý režim telefónu.</p>`;
+}
+function hub(id){
+  stopPlay();const m=MS.find(x=>x.id===id);renderXp();
+  app.innerHTML=`<div class="hub" style="--c:${m.color}"><div class="row"><button class="btn small" data-a="home">← Štúdio</button></div><h2>${esc(m.name)}</h2><p class="lead">${esc(m.lead)}</p>${leds(stars(m.id),m.color)}<div class="row"><button class="btn primary" data-a="start" data-id="${m.id}">Hrať</button><button class="btn" data-a="notes" data-id="${m.id}">Zápisník s učivom</button></div><p class="foot">Hrať môžeš koľkokrát chceš. Zápisník ti pomôže, ak si na nejakú odpoveď nepamätáš.</p></div>`;
+}
+function notes(id){
+  stopPlay();const m=MS.find(x=>x.id===id);
+  app.innerHTML=`<div class="hub" style="--c:${m.color}"><div class="row"><button class="btn small" data-a="open" data-id="${id}">← Späť</button></div><h2>Zápisník: ${esc(m.name)}</h2><div class="notes" style="--c:${m.color}">${NB[id]}</div><div class="row"><button class="btn primary" data-a="start" data-id="${id}">Hrať</button></div></div>`;
+}
+function start(id){
+  const m=MS.find(x=>x.id===id);S={m,si:0,ok:0,n:0,boss:false};enterStage();
+}
+function enterStage(){
+  stopPlay();const st=S.m.stages[S.si];S.stage=st;S.qi=0;S.lock=false;
+  if(st.kind==='sort')S.items=st.gen?st.gen():pick(st.cards,st.pick||st.cards.length);
+  else if(st.kind==='quiz')S.items=pick(st.items,st.pick||st.items.length);
+  else if(st.kind==='fill')S.items=PUZ.slice();
+  else if(st.kind==='staff')S.items=pick([0,1,2,3,4,5,6,7],6);
+  else if(st.kind==='rhy')S.items=Array.from({length:4},()=>{const o=pick(PAT,3);return{opts:o,ans:Math.floor(Math.random()*3)}});
+  else if(st.kind==='snd')S.items=Array.from({length:5},()=>{const c=pick(SNDN,1)[0];return{ans:c,opts:shuffle([c].concat(pick(SNDN.filter(x=>x!==c),3)))}});
+  else if(st.kind==='echo')S.items=ECHO.slice();
+  else S.items=[];
+  renderQ();
+}
+function head(){
+  const m=S.m,segs=S.m.stages?S.m.stages.map((s,i)=>`<i class="${i<S.si?'done':i===S.si?'cur':''}"></i>`).join(''):'';
+  return `<div class="stagehead" style="--c:${m.color}"><div class="line"><button class="btn small" data-a="home">← Štúdio</button><div class="stitle">${esc(m.name)}<small>${esc(S.stage.title)}</small></div></div>${segs?`<div class="rail">${segs}</div>`:''}</div>`;
+}
+function meta(){const total=S.items.length;const lives=S.boss?`<span class="lives" aria-label="Životy: ${S.lives}">${[0,1,2].map(i=>`<i class="${i<S.lives?'':'off'}"></i>`).join('')}</span>`:'';return `<div class="qmeta"><span>Otázka ${S.qi+1} z ${total}</span>${lives}</div>`}
+function renderQ(){
+  const k=S.stage.kind;S.lock=false;
+  ({sort:rSort,quiz:rQuiz,fill:rFill,staff:rStaff,rhy:rRhy,snd:rSnd,echo:rEcho,karaoke:rKaraoke,tel:rTel})[k]();
+  window.scrollTo({top:0,behavior:'auto'});
+}
+const nextBtn=()=>`<div class="row" style="margin-top:12px"><button class="btn primary" data-a="next">Ďalej</button></div>`;
+function feedback(ok,why,right){
+  const box=document.getElementById('fb');if(!box)return;
+  box.innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'Správne!':'Skoro. '+(right?'Správna odpoveď: '+esc(right):'')}</b>${esc(why||'')}</div>`+nextBtn();
+}
+function answer(ok,why,right,auto){
+  if(S.lock)return;S.lock=true;S.n++;if(ok)S.ok++;(ok?good:bad)();
+  if(S.boss&&!ok){S.lives--;}
+  if(auto&&ok){setTimeout(()=>{if(S.lock)next()},650);return}
+  feedback(ok,why,right);
+  if(S.boss&&S.lives<=0){const nb=document.querySelector('[data-a=next]');if(nb)nb.textContent='Pokračovať'}
+}
+function next(){
+  if(S.boss&&S.lives<=0){return bossFail()}
+  S.qi++;
+  if(S.qi>=S.items.length){
+    if(S.boss)return bossWin();
+    S.si++;if(S.si>=S.m.stages.length)return finish();return enterStage();
+  }
+  renderQ();
+}
+function skipStage(){S.si++;if(S.si>=S.m.stages.length)return finish();enterStage()}
+
+/* sort cards */
+function rSort(){
+  const st=S.stage,c=S.items[S.qi],bs=st.buckets;
+  app.innerHTML=head()+meta()+`<div class="q"><p class="big">${esc(c.t)}</p></div><div class="opts ${bs.length>3?'cols':''}" id="o">${bs.map(b=>`<button class="btn opt" data-a="bucket" data-id="${b.id}">${esc(b.n)}${b.s?`<small>${esc(b.s)}</small>`:''}</button>`).join('')}</div><div id="fb"></div>`;
+}
+/* quiz */
+function rQuiz(){
+  const it=S.items[S.qi];S.opts=shuffle(it.o);
+  app.innerHTML=head()+meta()+`<div class="q"><h3>${esc(it.q)}</h3></div><div class="opts" id="o">${S.opts.map((o,i)=>`<button class="btn opt" data-a="opt" data-i="${i}">${esc(o)}</button>`).join('')}</div><div id="fb"></div>`;
+}
+/* fill the bar */
+function rFill(){
+  const p=S.items[S.qi];
+  app.innerHTML=head()+meta()+`<div class="q"><h3>Takt má 4 doby. ${p.rest?'Doplň správnu pomlčku.':'Doplň správnu notu.'}</h3><div class="center">${rhy(p.bar.concat([{ph:1}]),{label:'takt s chýbajúcou hodnotou'})}</div></div><div class="opts cols" id="o">${shuffle(p.opts).map(o=>`<button class="btn opt svgopt" data-a="fill" data-d="${o.d}" aria-label="${({w:'celá',h:'polová',q:'štvrťová',e:'osminová'})[o.d]+(o.r?' pomlčka':' nota')}">${rhy([o],{bars:false})}</button>`).join('')}</div><div id="fb"></div>`;
+}
+/* staff */
+function rStaff(){
+  const n=S.items[S.qi],ans=SOL[n];
+  const opts=shuffle([ans].concat(pick(['do','re','mi','fa','so','la','ti'].filter(x=>x!==ans),3)));
+  S.cur={n,ans};
+  app.innerHTML=head()+meta()+`<div class="q"><h3>Ktorý tón je zapísaný na osnove?</h3><div class="center">${staff(n)}</div></div><div class="opts cols" id="o">${opts.map(o=>`<button class="btn opt" data-a="sol" data-s="${o}">${o}</button>`).join('')}</div><div id="fb"></div>`;
+}
+/* rhythm hearing */
+function rRhy(){
+  const r=S.items[S.qi];S.cur=r;
+  app.innerHTML=head()+meta()+`<div class="q"><h3>Počúvaj. Ktorý rytmus zaznel?</h3><div class="row" style="margin-top:10px"><button class="btn primary" data-a="rplay">Prehrať rytmus</button></div></div><div class="opts" id="o">${r.opts.map((p,i)=>`<button class="btn opt svgopt" data-a="rpick" data-i="${i}" aria-label="rytmus ${i+1}">${rhy(p,{label:'rytmus '+(i+1)})}</button>`).join('')}</div><div id="fb"></div>`;
+  setTimeout(()=>playRhythm(r.opts[r.ans]),250);
+}
+/* sound guess */
+function rSnd(){
+  const r=S.items[S.qi];S.cur=r;
+  app.innerHTML=head()+meta()+`<div class="q"><h3>Ktorý nástroj počuješ?</h3><div class="row" style="margin-top:10px"><button class="btn primary" data-a="splay">Prehrať zvuk</button></div></div><div class="opts cols" id="o">${r.opts.map(o=>`<button class="btn opt" data-a="spick" data-id="${o.id}">${esc(o.n)}</button>`).join('')}</div><div id="fb"></div><p class="foot">Zvuky sú zjednodušené a vytvorené v hre. Skutočné nahrávky nájdeš cez QR kódy v učebnici na strane 64 a 65.</p>`;
+  setTimeout(()=>SND[r.ans.id](nowT()),250);
+}
+/* echo */
+function rEcho(){
+  const ph=S.items[S.qi];S.inp=[];S.cur=ph;
+  const keys=['do','re','mi','fa','so','la'].map(n=>`<button class="key" style="--k:${NCOL[n]}" data-a="key" data-n="${n}">${n}</button>`).join('');
+  app.innerHTML=head()+meta()+`<div class="q"><h3>Počúvaj melódiu a zahraj ju po mne.</h3><div class="row" style="margin-top:10px"><button class="btn primary" data-a="eplay">Prehrať melódiu</button></div><div class="dots" id="dots">${ph.map(()=>'<i></i>').join('')}</div></div><div class="keys">${keys}</div><div id="fb"></div>`;
+  setTimeout(()=>playSeq(ph.map(n=>({n})),600),250);
+}
+/* karaoke */
+function rKaraoke(){
+  const lines=SONG.map((l,li)=>{const sy=l.s.split('|'),no=l.n.split(' ');return `<div class="chips" data-line="${li}">${sy.map((s,i)=>{const n=no[i];if(!n||n==='-')return `<span class="chip rest"><small>pauza</small><span>·</span></span>`;return `<button class="chip" style="--k:${NCOL[n]}" data-a="chipnote" data-n="${n}" data-line="${li}"><small>${n}</small><span>${esc(s)}</span></button>`}).join('')}<button class="btn small" data-a="pline" data-line="${li}" aria-label="Zahrať riadok ${li+1}">▶ ${li+1}</button></div>`}).join('');
+  app.innerHTML=head()+`<div class="q"><h3>My sme malí muzikanti</h3><p style="color:var(--muted);margin-top:4px">Detská ľudová pieseň v 4/4 takte. Stlač prehrať a spievaj s farebnými tónmi. Klepni na ktorýkoľvek tón a zaznie.</p><div class="row" style="margin-top:12px"><button class="btn primary" data-a="pall">▶ Celá pieseň</button><button class="btn" data-a="pstop">■ Stop</button></div></div>${lines}<div class="row" style="margin-top:12px"><button class="btn primary" data-a="skip">Pokračovať</button></div>`;
+}
+/* telephone */
+function rTel(){
+  S.tel=0;drawTel();
+}
+function drawTel(){
+  const i=S.tel,bub=[`<div class="bubble"><small>Pôvodný text</small>${esc(TEL[0])}</div>`];
+  for(let k=1;k<=i;k++)bub.push(`<div class="bubble"><small>${TELN[k-1]} pošepkal ďalej</small>${esc(TEL[k])}</div>`);
+  let end='';
+  if(i>=TELN.length){
+    const o=TEL[0].split(' '),f=TEL[TEL.length-1].split(' ');
+    end=`<div class="q"><h3>Porovnaj začiatok a koniec</h3><p style="margin-top:8px"><b>Na začiatku:</b> ${esc(TEL[0])}</p><p style="margin-top:6px"><b>Na konci:</b> ${f.map((w,j)=>o[j]===w?esc(w):`<span class="diff">${esc(w)}</span>`).join(' ')}</p><p style="margin-top:8px;color:var(--muted)">Každý si text pamätal po svojom. Presne takto sa menili ľudové piesne, keď sa šírili ústnym podaním.</p></div><div class="row"><button class="btn primary" data-a="skip">Pokračovať</button></div>`;
+  }
+  app.innerHTML=head()+`<div class="q"><h3>Hluchý telefón</h3><p style="color:var(--muted);margin-top:4px">Štyria kamaráti si šepkajú text piesne. Pozri, čo sa s ním stane.</p></div>${bub.join('')}${i<TELN.length?`<div class="row" style="margin-top:12px"><button class="btn primary" data-a="whisper">${TELN[i]} šepká ďalej</button></div>`:''}${end}`;
+}
+
+/* ---------- results ---------- */
+function finish(){
+  const pct=S.n?S.ok/S.n:0,st=pct>=.9?3:pct>=.7?2:pct>=.45?1:0,m=S.m;
+  if(st>stars(m.id)){save.stars[m.id]=st;persist()}
+  renderXp();
+  const msg=['Skús to ešte raz, určite sa zlepšíš.','Dobrá nahrávka!','Skvelá nahrávka!','Platinová nahrávka! Bez chyby.'][st===3&&S.ok===S.n?3:st];
+  app.innerHTML=`<div class="result" style="--c:${m.color}"><h2>${esc(m.name)}</h2>${leds(st,m.color)}<p style="font-size:20px;font-weight:800">${S.ok} z ${S.n} správne</p><p style="color:var(--muted)">${msg}</p><div class="row" style="justify-content:center"><button class="btn primary" data-a="start" data-id="${m.id}">Hrať znova</button><button class="btn" data-a="notes" data-id="${m.id}">Zápisník</button><button class="btn" data-a="home">Späť do štúdia</button></div></div>`;
+  if(st>0)setTimeout(()=>{const t=nowT();[523,659,784,1047].forEach((f,i)=>tone(f,t+i*0.12,0.4,0.15,'sine'))},200);
+}
+/* boss */
+function startBoss(){
+  const pool=[];
+  const per=(arr,n)=>pick(arr,n);
+  pool.push(...per(Q.piesne.concat(conv(SONGC.slice(0,4),SONGB)),3));
+  pool.push(...per(Q.vznik.concat(conv(KINDC,KINDB,'Aká pieseň je to: ')),3));
+  pool.push(...per(Q.muzikanti.concat(conv(RHC,RHB,'Aký nástroj je to: ')),3));
+  pool.push(...per(Q.noty,3));
+  pool.push(...per(Q.nastroje.concat(conv(famCards().slice(0,6),FAMB)),3));
+  S={m:{name:'Zlatá platňa',color:'#ffd166'},si:0,ok:0,n:0,boss:true,lives:3,items:shuffle(pool),qi:0,stage:{kind:'quiz',title:'Záverečné nahrávanie'}};
+  renderQ();
+}
+function bossFail(){
+  app.innerHTML=`<div class="result"><h2>Nahrávka sa nepodarila</h2><div class="lives" style="justify-content:center"><i class="off"></i><i class="off"></i><i class="off"></i></div><p style="color:var(--muted)">Prišiel si o všetky životy. Zopakuj si učivo v zápisníkoch a skús to znova. Otázky sa pri každom pokuse zmenia.</p><div class="row" style="justify-content:center"><button class="btn primary" data-a="boss">Skúsiť znova</button><button class="btn" data-a="home">Späť do štúdia</button></div></div>`;
+}
+function bossWin(){
+  const d=new Date().toLocaleDateString('sk-SK');save.boss={date:d,score:S.ok+'/'+S.n};persist();
+  app.innerHTML=`<div class="result"><div class="cert"><span class="disc"></span><h2>Zlatá platňa</h2><p>získava</p><p class="nm">${esc(save.name||'producent')}</p><p>Hudobná výchova 5.D, záverečné nahrávanie</p><p style="font-weight:800">${S.ok} z ${S.n} správne · ${esc(d)}</p></div><p style="color:var(--muted)">Odfoť si túto obrazovku a ukáž ju pani učiteľke.</p><div class="row" style="justify-content:center"><button class="btn" data-a="home">Späť do štúdia</button></div></div>`;
+  setTimeout(()=>{const t=nowT();[523,659,784,1047,1319].forEach((f,i)=>tone(f,t+i*0.13,0.5,0.15,'sine'))},200);
+}
+/* ---------- events ---------- */
+const ACT={
+  home,snd(){save.sound=!save.sound;persist();renderXp()},
+  open(b){hub(b.dataset.id)},notes(b){notes(b.dataset.id)},start(b){start(b.dataset.id)},
+  boss:startBoss,lockedboss(){},next,skip:skipStage,
+  bucket(b){const c=S.items[S.qi];if(S.lock)return;const ok=b.dataset.id===c.b;const bn=S.stage.buckets.find(x=>x.id===c.b).n;b.classList.add(ok?'ok':'no');if(!ok)b.classList.add('shake');answer(ok,c.why,bn,true)},
+  opt(b){if(S.lock)return;const it=S.items[S.qi],txt=S.opts[+b.dataset.i],ok=txt===it.o[0];document.querySelectorAll('#o .opt').forEach(x=>{if(S.opts[+x.dataset.i]===it.o[0])x.classList.add('ok')});if(!ok)b.classList.add('no','shake');answer(ok,it.why,it.o[0])},
+  fill(b){if(S.lock)return;const p=S.items[S.qi],ok=b.dataset.d===p.ans;b.classList.add(ok?'ok':'no');if(!ok){document.querySelectorAll('#o .opt').forEach(x=>{if(x.dataset.d===p.ans)x.classList.add('ok')})}answer(ok,p.why,'')},
+  sol(b){if(S.lock)return;const c=S.cur,ok=b.dataset.s===c.ans;const key=c.n===7?'do2':c.ans;pn(key,nowT(),0.8);document.querySelectorAll('#o .opt').forEach(x=>{if(x.dataset.s===c.ans)x.classList.add('ok')});if(!ok)b.classList.add('no','shake');answer(ok,'Tento tón je '+BOOK[c.n]+' a spieva sa „'+c.ans+'“.',c.ans)},
+  rplay(){playRhythm(S.cur.opts[S.cur.ans])},
+  rpick(b){if(S.lock)return;const ok=+b.dataset.i===S.cur.ans;document.querySelectorAll('#o .opt').forEach(x=>{if(+x.dataset.i===S.cur.ans)x.classList.add('ok')});if(!ok)b.classList.add('no','shake');answer(ok,ok?'Počul si správne.':'Pozri na správny zápis. Dlhšie noty vytvárajú dlhšie medzery medzi údermi a pomlčky znamenajú ticho.','')},
+  splay(){SND[S.cur.ans.id](nowT())},
+  spick(b){if(S.lock)return;const ok=b.dataset.id===S.cur.ans.id;document.querySelectorAll('#o .opt').forEach(x=>{if(x.dataset.id===S.cur.ans.id)x.classList.add('ok')});if(!ok)b.classList.add('no','shake');answer(ok,'Počuli sme: '+S.cur.ans.n+'.',S.cur.ans.n)},
+  eplay(){playSeq(S.cur.map(n=>({n})),600)},
+  key(b){if(S.lock)return;const n=b.dataset.n;pn(n,nowT(),0.5);S.inp.push(n);const d=document.querySelectorAll('#dots i');d.forEach((x,i)=>x.classList.toggle('on',i<S.inp.length));
+    if(S.inp.length>=S.cur.length){const ok=S.inp.every((x,i)=>x===S.cur[i]);answer(ok,ok?'Zahral si melódiu presne.':'Melódia bola: '+S.cur.join(' – ')+'.','')}},
+  chipnote(b){stopPlay();pn(b.dataset.n,nowT(),0.7);b.classList.add('hot');setTimeout(()=>b.classList.remove('hot'),300)},
+  pline(b){const li=+b.dataset.line,items=[...document.querySelectorAll(`.chips[data-line="${li}"] .chip`)].map(el=>({el,n:el.dataset.n||null}));playSeq(items,600)},
+  pall(){const items=[...document.querySelectorAll('.chips .chip')].map(el=>({el,n:el.dataset.n||null}));playSeq(items,600)},
+  pstop:stopPlay,
+  whisper(){S.tel++;good();drawTel()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b||b.disabled)return;const f=ACT[b.dataset.a];if(f){A();f(b)}});
+document.addEventListener('submit',e=>{const f=e.target.closest('form[data-form="name"]');if(!f)return;e.preventDefault();const v=(document.getElementById('nm').value||'').trim();if(v){save.name=v.slice(0,20);persist();home()}});
+renderXp();home();
+</script>
+
+</html>
